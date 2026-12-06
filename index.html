@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R3PLY - Daily replies for Web3 teams and founders on X</title>
-  <meta name="description" content="Daily human-written replies for Web3 project accounts and founder accounts on X. See original client analytics, get a free reply strategy for your account, or book a free 30-minute X audit.">
+  <meta name="description" content="Daily human-written replies for Web3 project accounts and founder accounts on X. Send your X handle and get a free reply strategy for your account within 24 hours, built on your own numbers.">
+  <!-- Strategy form endpoint: the Apps Script web app URL (ends in /exec). See setup/strategy-form.gs. -->
+  <meta name="r3ply:strategy-endpoint" content="">
   <link rel="canonical" href="https://r3ply.xyz/">
   <meta property="og:title" content="R3PLY - CT Presence for Web3 Teams and Founders">
   <meta property="og:description" content="Daily human-written replies for Web3 teams and founders. See original client analytics and get a free reply strategy for your account.">
@@ -23,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=2.0">
+  <link rel="stylesheet" href="assets/site.css?v=2.1">
   <script>
     /* Turn on scripted styles early. If site.js never arrives, show everything anyway. */
     document.documentElement.classList.add('js');
@@ -47,7 +49,7 @@
     <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
   </svg>
 
-  <a href="#proof" class="skip-link">Skip to results</a>
+  <a href="#strategy" class="skip-link">Skip to the free strategy form</a>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -55,13 +57,13 @@
       <a href="#top" class="logo" aria-label="R3PLY, back to top">R<span>3</span>PLY</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#proof">Results</a>
-        <a href="#why">Why replies</a>
+        <a href="#strategy">Free strategy</a>
         <a href="#process">How it works</a>
         <a href="#pricing">What’s included</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-right">
-        <a href="#calendly" data-book-call class="btn btn-primary btn-sm">Book my free X audit</a>
+        <a href="#strategy" class="btn btn-primary btn-sm" data-to-form>Get my free strategy</a>
         <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
           <span></span><span></span><span></span>
         </button>
@@ -69,11 +71,11 @@
     </div>
     <div class="nav-sheet" id="nav-sheet" hidden>
       <a href="#proof">Results</a>
-      <a href="#why">Why replies</a>
+      <a href="#strategy">Free strategy</a>
       <a href="#process">How it works</a>
       <a href="#pricing">What’s included</a>
       <a href="#faq">FAQ</a>
-      <a href="#calendly" data-book-call class="btn btn-primary btn-block">Book my free X audit</a>
+      <a href="#strategy" class="btn btn-primary btn-block" data-to-form>Get my free strategy</a>
     </div>
     <span class="nav-progress" aria-hidden="true"></span>
   </header>
@@ -86,11 +88,71 @@
         <p class="hero-tag reveal"><i></i>For Web3 teams and founders on X</p>
         <h1 class="h1 reveal" style="--d:.06s"><span class="ln">Stay visible to the</span> <span class="ln">right people on X.</span> <span class="hl">Keep building.</span></h1>
         <p class="hero-sub reveal" style="--d:.12s">Human-written replies from your project account, your founder account, or both, in the conversations your audience already lives in. We handle the strategy, execution and weekly reporting.</p>
-        <div class="hero-ctas reveal" style="--d:.18s">
-          <a href="#calendly" data-book-call class="btn btn-primary">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="#strategy" class="btn btn-ghost">Get your reply strategy</a>
+        <div class="capture reveal" style="--d:.18s" data-sform-wrap>
+          <form class="capture-form" data-sform="hero" novalidate>
+            <label class="capture-lbl" for="hero-handle">Get a free reply strategy for your account</label>
+            <div class="handle-field">
+              <span class="handle-at" aria-hidden="true">@</span>
+              <input id="hero-handle" name="handle" type="text" placeholder="yourhandle" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" required aria-describedby="hero-handle-note">
+              <button type="submit" class="btn btn-primary">Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <p class="field-err" data-err role="alert"></p>
+            <noscript><p class="field-err">JavaScript is off, so this form can’t send. DM your X handle to <a class="link" href="https://x.com/shynxbt">@shynxbt</a> instead.</p></noscript>
+            <p class="capture-note" id="hero-handle-note">Free. A Google Doc in your X DMs within 24 hours. No account access, no call.</p>
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          </form>
+
+          <form class="capture-more" data-sform="hero-more" data-step2 hidden novalidate>
+            <p class="capture-ok" tabindex="-1"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Got it, <b data-handle-out></b>. Your strategy is in the queue.</span></p>
+            <p class="capture-sub">Three optional questions so it fits where you are:</p>
+            <fieldset class="field">
+              <legend>Are you actively investing in growth? <i>Optional</i></legend>
+              <p class="field-hint" id="hm-inv-hint">Marketing, KOLs, ads or an agency.</p>
+              <div class="chips" aria-describedby="hm-inv-hint">
+              <label class="chip"><input type="radio" name="investing" value="Yes, already spending"><span>Yes, already spending</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Planning to"><span>Planning to</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Not yet"><span>Not yet</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Monthly marketing budget <i>Optional</i></legend>
+              <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$1K-3K"><span>$1K-3K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$3K-10K"><span>$3K-10K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$10K+"><span>$10K+</span></label>
+              <label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="hm-contact">Telegram or email <i>Optional</i></label>
+              <input class="input" id="hm-contact" name="contact" type="text" maxlength="120" placeholder="@telegram or you@project.xyz" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hm-contact-hint">
+              <p class="field-hint" id="hm-contact-hint">In case your X DMs are closed.</p>
+            </div>
+            <p class="field-err" data-err role="alert"></p>
+            <div class="capture-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Send answers</button>
+              <button type="button" class="btn-text" data-skip>Skip</button>
+            </div>
+          </form>
+
+          <div class="done" data-done hidden tabindex="-1">
+            <span class="done-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <div data-done-ok>
+              <p class="done-title">Request in for <b data-handle-out></b></p>
+              <p class="done-text">Your strategy doc lands in your X DMs within 24 hours, from <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>. If you don’t follow us yet, check your message requests.</p>
+            </div>
+            <div data-done-dm hidden>
+              <p class="done-title">One last step, <b data-handle-out></b></p>
+              <p class="done-text">Send your handle to <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a> by DM and your strategy comes back within 24 hours.</p>
+            </div>
+            <div class="done-actions">
+              <a class="btn btn-ghost btn-sm" href="https://x.com/shynxbt" target="_blank" rel="noopener">Open @shynxbt on X</a>
+              <a class="link" href="#calendly" data-book-call>Book a call while you wait</a>
+            </div>
+          </div>
         </div>
-        <p class="hero-note reveal" style="--d:.22s">Not ready for a call? Get a written reply strategy for your account first. No account access, no payment.</p>
+        <a class="hero-alt reveal" style="--d:.22s" href="#calendly" data-book-call>Prefer to talk first? Book a 30-minute call <span aria-hidden="true">&rarr;</span></a>
         <ul class="trust reveal" style="--d:.28s">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Human-written replies</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Posted via X Delegate, no passwords</li>
@@ -827,17 +889,116 @@
     </div>
   </section>
 
-  <!-- CTA BAND: the low-friction step right after the proof -->
-  <section class="sec band" aria-labelledby="band-title">
+  <!-- FREE REPLY STRATEGY: the main offer -->
+  <section class="sec strategy" id="strategy" aria-labelledby="strategy-title">
     <div class="wrap">
-      <div class="band-in reveal">
+      <div class="sec-head">
         <div>
-          <h2 class="band-title" id="band-title">Seen the receipts? Get the plan for your account.</h2>
-          <p class="band-text">Book the free 30-minute X audit, or get a written reply strategy by DM first. No account access, no payment.</p>
+          <p class="kicker reveal">Free reply strategy</p>
+          <h2 class="h2 reveal" id="strategy-title">Seen the receipts? <span class="hl">Get your plan.</span></h2>
         </div>
-        <div class="band-ctas">
-          <a href="#calendly" data-book-call class="btn btn-ink">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="#strategy" class="btn btn-outline-ink">Get your reply strategy</a>
+        <p class="lead reveal" style="--d:.08s">Send your X handle. Within 24 hours a Google Doc lands in your X DMs with the reply plan we’d run for your account, built on your own numbers. No account access, no call, no payment.</p>
+      </div>
+
+      <div class="strategy-grid">
+        <div class="strategy-what">
+          <figure class="docmock reveal" aria-label="Preview of the reply strategy doc, with the account-specific parts hidden">
+            <div class="doc">
+              <div class="doc-bar" aria-hidden="true"><i></i><i></i><i></i><span>Google Doc</span></div>
+              <div class="doc-page" aria-hidden="true">
+                <p class="doc-title">Yourproject reply strategy by r3ply</p>
+                <p class="doc-sub">made by @shynxbt for @yourproject</p>
+                <p class="doc-h">tl;dr</p>
+                <p><b>the goal:</b> more of your future users following @yourproject organically, without you posting more</p>
+                <p><b>where you are now:</b> your posts average <i class="rd" style="--w:3.2em"></i> views, the accounts your future users read average <i class="rd" style="--w:3em"></i> views per post</p>
+                <p><b>the plan:</b> we reply as @yourproject <i class="rd" style="--w:1.6em"></i> times a day under those accounts</p>
+                <p class="doc-h">5 replies we wrote as you</p>
+                <ul class="doc-list">
+                  <li><i class="rd" style="--w:9em"></i><br><i class="rd rd--ink" style="--w:15em"></i></li>
+                  <li><i class="rd" style="--w:8em"></i><br><i class="rd rd--ink" style="--w:12em"></i></li>
+                </ul>
+                <p class="doc-h">the accounts we’d reply under</p>
+                <table class="doc-table">
+                  <thead><tr><th>handle</th><th>followers</th><th>avg views per post</th></tr></thead>
+                  <tbody>
+                    <tr><td><i class="rd rd--link" style="--w:6em"></i></td><td><i class="rd" style="--w:2.4em"></i></td><td><i class="rd" style="--w:2.2em"></i></td></tr>
+                    <tr><td><i class="rd rd--link" style="--w:7em"></i></td><td><i class="rd" style="--w:2em"></i></td><td><i class="rd" style="--w:2.6em"></i></td></tr>
+                    <tr><td><i class="rd rd--link" style="--w:5em"></i></td><td><i class="rd" style="--w:2.6em"></i></td><td><i class="rd" style="--w:2em"></i></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <span class="doc-tag" aria-hidden="true">Filled in for your account</span>
+            </div>
+          </figure>
+
+          <ol class="inside">
+            <li class="reveal"><b>Your numbers vs. theirs</b><span>How your posts compare with the accounts your future users already read.</span></li>
+            <li class="reveal" style="--d:.05s"><b>The accounts to reply under</b><span>Personal accounts in your niche, grouped, with followers and average views per post.</span></li>
+            <li class="reveal" style="--d:.1s"><b>The plan</b><span>Replies a day, two posting windows for EU and US, and reply types that fit your voice.</span></li>
+            <li class="reveal" style="--d:.15s"><b>Sample replies and safety rules</b><span>Replies written as you under real posts from this week (project accounts), and the rules we’d never break.</span></li>
+          </ol>
+        </div>
+
+        <div class="sform-col">
+          <div class="sform-card reveal" id="get-strategy" data-sform-wrap>
+            <form class="sform" data-sform="strategy" novalidate>
+              <p class="sform-k">Free &middot; delivered within 24 hours</p>
+              <h3 class="h3">Get your reply strategy</h3>
+              <div class="field">
+                <label for="s-handle">Your X handle <i class="req">Required</i></label>
+                <div class="handle-field handle-field--solo">
+                  <span class="handle-at" aria-hidden="true">@</span>
+                  <input id="s-handle" name="handle" type="text" placeholder="yourhandle" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="s-handle-hint">
+                </div>
+                <p class="field-hint" id="s-handle-hint">Project or founder account, both work.</p>
+                <p class="field-err" data-err role="alert"></p>
+              </div>
+            <fieldset class="field">
+              <legend>Are you actively investing in growth? <i>Optional</i></legend>
+              <p class="field-hint" id="sf-inv-hint">Marketing, KOLs, ads or an agency.</p>
+              <div class="chips" aria-describedby="sf-inv-hint">
+              <label class="chip"><input type="radio" name="investing" value="Yes, already spending"><span>Yes, already spending</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Planning to"><span>Planning to</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Not yet"><span>Not yet</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Monthly marketing budget <i>Optional</i></legend>
+              <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$1K-3K"><span>$1K-3K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$3K-10K"><span>$3K-10K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$10K+"><span>$10K+</span></label>
+              <label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="sf-contact">Telegram or email <i>Optional</i></label>
+              <input class="input" id="sf-contact" name="contact" type="text" maxlength="120" placeholder="@telegram or you@project.xyz" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="sf-contact-hint">
+              <p class="field-hint" id="sf-contact-hint">In case your X DMs are closed.</p>
+            </div>
+              <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+              <button type="submit" class="btn btn-primary btn-block">Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <noscript><p class="field-err">JavaScript is off, so this form can’t send. DM your X handle to <a class="link" href="https://x.com/shynxbt">@shynxbt</a> instead.</p></noscript>
+              <p class="sform-fine">A Google Doc in your X DMs within 24 hours. No account access, no payment.</p>
+            </form>
+            <div class="done" data-done hidden tabindex="-1">
+            <span class="done-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <div data-done-ok>
+              <p class="done-title">Request in for <b data-handle-out></b></p>
+              <p class="done-text">Your strategy doc lands in your X DMs within 24 hours, from <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>. If you don’t follow us yet, check your message requests.</p>
+            </div>
+            <div data-done-dm hidden>
+              <p class="done-title">One last step, <b data-handle-out></b></p>
+              <p class="done-text">Send your handle to <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a> by DM and your strategy comes back within 24 hours.</p>
+            </div>
+            <div class="done-actions">
+              <a class="btn btn-ghost btn-sm" href="https://x.com/shynxbt" target="_blank" rel="noopener">Open @shynxbt on X</a>
+              <a class="link" href="#calendly" data-book-call>Book a call while you wait</a>
+            </div>
+          </div>
+          </div>
+          <a class="sform-alt" href="#calendly" data-book-call>Prefer to talk first? Book a 30-minute call <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </div>
@@ -979,60 +1140,35 @@
             <p>We agree on a 30-day goal before starting, and if we don’t hit it in the first month of the service, we refund the month in full.</p>
           </div>
           <div class="offer-cta reveal">
-            <a href="#calendly" data-book-call class="btn btn-primary">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <p>Scope and pricing are discussed on the call, if R3PLY is a fit.</p>
+            <a href="#strategy" class="btn btn-primary" data-to-form>Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p>Scope and pricing are agreed on a 30-minute call, if R3PLY is a fit. <a class="link" href="#calendly" data-book-call>Book one</a></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- START: the two next steps, side by side -->
-  <section class="sec start" id="start" aria-labelledby="start-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker reveal">Your next step</p>
-          <h2 class="h2 reveal" id="start-title">Two ways to start. <span class="hl">Both free.</span></h2>
-        </div>
-        <p class="lead reveal" style="--d:.08s">Talk it through on a 30-minute call, or get a written reply strategy for your account by DM before you speak to anyone.</p>
+  <!-- CALL: the secondary path -->
+  <section class="sec call" id="calendly" aria-labelledby="call-title">
+    <div class="wrap call-grid">
+      <div class="call-copy">
+        <p class="kicker reveal">Prefer to talk first?</p>
+        <h2 class="h2 reveal" id="call-title">Book a free 30‑minute <span class="em">X audit.</span></h2>
+        <p class="lead reveal" style="--d:.06s">We’ll review your profile and where your audience spends time. You’ll leave with a practical starting point for your reply strategy.</p>
+        <ul class="ticks reveal" style="--d:.1s">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Explore one reply angle that fits your voice</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Discuss the scope and pricing if R3PLY is a fit</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No payment required to book</li>
+        </ul>
+        <p class="call-note reveal" style="--d:.12s">Bring your X handle and the audience you want to reach. You’ll speak with <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>, R3PLY’s founder.</p>
+        <p class="call-note reveal" style="--d:.14s">Rather see the plan first? <a class="link" href="#strategy" data-to-form>Get the free strategy</a> and book after.</p>
       </div>
 
-      <div class="start-grid">
-        <div class="paths">
-          <div class="path path--main reveal">
-            <p class="path-k"><b>A</b>Your free X audit</p>
-            <h3 class="h3">30 minutes. A clearer plan for your presence on X.</h3>
-            <p>We’ll review your profile and where your audience spends time. You’ll leave with a practical starting point for your reply strategy.</p>
-            <ul class="ticks">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Explore one reply angle that fits your voice</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Discuss the scope and pricing if R3PLY is a fit</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>No payment required to book</li>
-            </ul>
-            <p class="path-note">Bring your X handle and the audience you want to reach. You’ll speak with <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>, R3PLY’s founder. Pick a time in the calendar.</p>
-          </div>
-
-          <div class="path path--alt reveal" id="strategy">
-            <p class="path-k"><b>B</b>Before any call</p>
-            <h3 class="h3">Get a reply strategy for your account first.</h3>
-            <p>Send your X handle and what you’re building. We look at where your target audience already spends time on X, find the gap, and send back a written reply strategy by DM. No account access, no call, no payment.</p>
-            <ol class="ticks">
-              <li><b>1</b>The gap: where your audience is talking and you’re not replying</li>
-              <li><b>2</b>Your ICP and the accounts they already follow</li>
-              <li><b>3</b>The plan: what to reply to, in what voice, and how it brings people to your product</li>
-            </ol>
-            <!-- TODO: point this to the Tally strategy-request form (handle, what you're building, team/personal, Telegram, monthly budget range) -->
-            <a href="https://x.com/shynxbt" target="_blank" rel="noopener" class="btn btn-ghost btn-block" data-strategy-request>Get your reply strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <p class="path-note">Opens the X profile of @shynxbt, R3PLY’s founder. Tap Message and send your handle plus what you’re building.</p>
-          </div>
-        </div>
-
-        <!-- CALENDLY: existing 30-minute event and intake form -->
-        <div class="cal reveal" id="calendly">
-          <div class="cal-bar"><span>Free 30-minute X audit</span><a href="https://calendly.com/shynxbt/shynxbt-reply-guy" target="_blank" rel="noopener">Open in a new tab &nearr;</a></div>
-          <div class="cal-shell" data-calendly>
-            <p data-calendly-status role="status">Available times will appear here.</p>
-          </div>
+      <!-- CALENDLY: existing 30-minute event and intake form -->
+      <div class="cal reveal">
+        <div class="cal-bar"><span>Free 30-minute X audit</span><a href="https://calendly.com/shynxbt/shynxbt-reply-guy" target="_blank" rel="noopener">Open in a new tab &nearr;</a></div>
+        <div class="cal-shell" data-calendly>
+          <p data-calendly-status role="status">Available times will appear here.</p>
         </div>
       </div>
     </div>
@@ -1047,6 +1183,8 @@
         <p class="lead reveal" style="--d:.08s">Something else on your mind? Send a DM to <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a> on X.</p>
       </div>
       <div class="faq-list reveal">
+        <details class="faq-item" name="faq"><summary>What’s in the free reply strategy?</summary><div class="faq-a">A Google Doc made for your account: how your posts compare with the accounts your future users already read, the personal accounts we’d reply under with their followers and average views, and the plan, meaning how many replies a day, in which posting windows and in what voice. Project accounts also get sample replies written as them under real posts from that week, plus the brand-safety rules we’d follow. It lands in your X DMs within 24 hours.</div></details>
+        <details class="faq-item" name="faq"><summary>What do you need from me for it?</summary><div class="faq-a">Just your X handle. No account access, no call and no payment. Telegram or email is optional, in case your X DMs are closed.</div></details>
         <details class="faq-item" name="faq"><summary>How do I know it won’t sound like AI or a bot?</summary><div class="faq-a">Because it isn’t. Every reply is written by a human who has studied your posts, your takes, and how you actually talk. In the first week we send drafts for your review, so you can check the voice before anything runs on its own. If a reply ever feels off, we rewrite it, no questions asked.</div></details>
         <details class="faq-item" name="faq"><summary>Is this safe for my account?</summary><div class="faq-a">Every reply is written and posted by a person, through X’s own Delegate feature. No bots, no automation tools, no engagement pods. You keep full control of the account and can remove our access at any time.</div></details>
         <details class="faq-item" name="faq"><summary>How does the Delegate feature work?</summary><div class="faq-a">X’s native Delegate feature lets you authorize a trusted person to post on your account without sharing your password. Everything goes through X’s official system, no third-party tools, no account risk. You keep full control and can revoke access any time.</div></details>
@@ -1067,7 +1205,10 @@
       <p class="kicker reveal">Ready when you are</p>
       <h2 class="final-title reveal" id="final-title">Own your corner of <span class="hl">CT.</span></h2>
       <p class="lead reveal" style="--d:.08s">The accounts that feel like they’re everywhere are replying every day. We do that part for you, in your voice, and show you the numbers every Sunday.</p>
-      <a href="#calendly" data-book-call class="btn btn-primary reveal" style="--d:.14s">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="final-ctas reveal" style="--d:.14s">
+        <a href="#strategy" class="btn btn-primary" data-to-form>Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#calendly" class="btn btn-ghost" data-book-call>Book a call</a>
+      </div>
     </div>
   </section>
 
@@ -1090,7 +1231,7 @@
   </footer>
 
   <div class="sticky" id="sticky">
-    <a href="#calendly" data-book-call class="btn btn-primary btn-block">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#strategy" class="btn btn-primary btn-block" data-to-form>Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 
   <!-- Screenshot viewer -->
@@ -1116,6 +1257,6 @@
     </div>
   </dialog>
 
-  <script src="assets/site.js?v=2.0" defer></script>
+  <script src="assets/site.js?v=2.1" defer></script>
 </body>
 </html>

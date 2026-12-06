@@ -25,3 +25,16 @@ Each case is one `<article class="case">` block in `index.html`, with a matching
 `<div class="case-tabs">` and a line on the hero statement receipt. Numbers appear in up to
 three places (hero line, tab, receipt), so update all of them together. The hero total is the
 sum of the six hero lines; the arithmetic is in a comment next to it.
+
+## Free strategy form
+
+The main call to action is the free reply strategy form (hero and the `#strategy` section).
+Requests go to the "R3PLY strategy requests" Google Sheet through a small Apps Script web app:
+
+1. Open the Sheet > Extensions > Apps Script, paste `setup/strategy-form.gs`, save.
+2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+3. Paste the `/exec` URL into `index.html`:
+   `<meta name="r3ply:strategy-endpoint" content="https://script.google.com/macros/s/.../exec">`
+
+Until the URL is set, the form still works but tells visitors to DM their handle to @shynxbt.
+Each new request also emails the Sheet owner. Link prefill for cold DMs: `r3ply.xyz/?handle=theirhandle`.
