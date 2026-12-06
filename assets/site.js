@@ -303,22 +303,190 @@
     }
   }
 
-  /* ---------- Sticky booking bar (small screens) ---------- */
+  /* ---------- Free strategy forms ---------- */
+  var endpointMeta = $('meta[name="r3ply:strategy-endpoint"]');
+  var endpoint = (window.R3PLY_ENDPOINT || (endpointMeta && endpointMeta.content) || '').trim();
+
+  /* Accepts "name", "@name", "x.com/name" or a full profile or post URL. Mirrors setup/strategy-form.gs. */
+  function parseHandle(value) {
+    var v = String(value || '').trim().replace(/^https?:\/\//i, '').replace(/^(www\.|mobile\.)/i, '');
+    v = v.replace(/^(x|twitter)\.com\//i, '').replace(/^@/, '').split(/[/?#]/)[0];
+    return /^[A-Za-z0-9_]{1,15}$/.test(v) ? v : '';
+  }
+
+  function newId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+    return (Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+  }
+
+  /* Where the visitor came from: UTM tags and the referring site, for the Sheet. */
+  var cameFrom = (function () {
+    var parts = [];
+    try {
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        if (/^utm_|^ref$/.test(k)) parts.push(k + '=' + v);
+      });
+      if (document.referrer) {
+        var host = new URL(document.referrer).hostname;
+        if (host && host !== location.hostname) parts.push('referrer=' + host);
+      }
+    } catch (e) { /* ignore */ }
+    return parts.join('; ').slice(0, 300);
+  })();
+
+  function send(data) {
+    if (!endpoint) return Promise.resolve('dm');
+    var body = new URLSearchParams();
+    Object.keys(data).forEach(function (k) { if (data[k]) body.append(k, data[k]); });
+    /* Apps Script does not answer CORS, so the reply is opaque: a resolved fetch means it was delivered. */
+    return fetch(endpoint, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).then(function () { return 'ok'; });
+  }
+
+  function fieldsOf(form) {
+    var get = function (name) {
+      var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('input[name="' + name + '"]:not([type="radio"])');
+      return el ? el.value.trim() : '';
+    };
+    return { investing: get('investing'), budget: get('budget'), contact: get('contact'), website: get('website') };
+  }
+
+  function setBusy(form, busy) {
+    var btn = form.querySelector('[type="submit"]');
+    if (!btn) return;
+    if (busy) { btn.dataset.label = btn.innerHTML; btn.textContent = 'Sending…'; btn.setAttribute('aria-busy', 'true'); }
+    else if (btn.dataset.label) { btn.innerHTML = btn.dataset.label; btn.removeAttribute('aria-busy'); }
+  }
+
+  function showError(form, msg) {
+    var err = form.querySelector('[data-err]');
+    if (err) err.textContent = msg;
+    var input = form.querySelector('input[name="handle"]');
+    if (input) {
+      input.closest('.field, .capture-form').classList.toggle('is-invalid', !!msg);
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) input.focus();
+    }
+  }
+
+  var SEND_FAIL = 'That didn’t go through. Check your connection and try again, or DM your handle to @shynxbt on X.';
+  var BAD_HANDLE = 'That doesn’t look like an X handle. Use letters, numbers and _ only, up to 15 characters.';
+  var request = null; /* { id, handle } once a handle has been sent */
+
+  function showDone(wrap, handle, mode) {
+    var done = $('[data-done]', wrap);
+    if (!done) return;
+    $$('form', wrap).forEach(function (f) { f.hidden = true; });
+    $$('[data-handle-out]', done).forEach(function (el) { el.textContent = '@' + handle; });
+    $('[data-done-ok]', done).hidden = mode === 'dm';
+    $('[data-done-dm]', done).hidden = mode !== 'dm';
+    done.hidden = false;
+  }
+
+  /* Both forms share one request: once a handle is in, the other form shows the same confirmation. */
+  function settleOtherForms(except, handle, mode) {
+    $$('[data-sform-wrap]').forEach(function (wrap) { if (wrap !== except) showDone(wrap, handle, mode); });
+  }
+
+  $$('[data-sform]').forEach(function (form) {
+    var wrap = form.closest('[data-sform-wrap]');
+    var kind = form.dataset.sform;
+
+    /* Clicking a selected chip again clears it: every optional question can be left blank. */
+    $$('.chip input', form).forEach(function (radio) {
+      var wasChecked = false;
+      radio.addEventListener('pointerdown', function () { wasChecked = radio.checked; });
+      radio.addEventListener('click', function () { if (wasChecked) radio.checked = false; wasChecked = false; });
+    });
+
+    var handleInput = $('input[name="handle"]', form);
+    if (handleInput) handleInput.addEventListener('input', function () { if (form.querySelector('[data-err]').textContent) showError(form, ''); });
+
+    var skip = $('[data-skip]', form);
+    if (skip) skip.addEventListener('click', function () { showDone(wrap, request.handle, 'ok'); focusDone(wrap); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.dataset.sending) return;
+      var extra = fieldsOf(form);
+      var data;
+
+      if (kind === 'hero-more') {
+        if (!extra.investing && !extra.budget && !extra.contact) { showDone(wrap, request.handle, 'ok'); focusDone(wrap); return; }
+        data = { handle: request.handle, id: request.id, form: 'hero', investing: extra.investing, budget: extra.budget, contact: extra.contact, website: extra.website };
+      } else {
+        var handle = parseHandle(handleInput.value);
+        if (!handle) { showError(form, handleInput.value.trim() ? BAD_HANDLE : 'Add your X handle so we know which account to look at.'); return; }
+        showError(form, '');
+        request = { id: newId(), handle: handle };
+        data = { handle: handle, id: request.id, form: kind, came_from: cameFrom, website: extra.website };
+        if (kind === 'strategy') { data.investing = extra.investing; data.budget = extra.budget; data.contact = extra.contact; }
+      }
+
+      form.dataset.sending = '1';
+      setBusy(form, true);
+      send(data).then(function (mode) {
+        if (kind === 'hero' && mode === 'ok') {
+          form.hidden = true;
+          var more = $('[data-step2]', wrap);
+          $$('[data-handle-out]', more).forEach(function (el) { el.textContent = '@' + request.handle; });
+          more.hidden = false;
+          $('.capture-ok', more).focus({ preventScroll: true });
+        } else {
+          showDone(wrap, request.handle, mode);
+          focusDone(wrap);
+        }
+        if (kind !== 'hero-more') settleOtherForms(wrap, request.handle, mode);
+      }).catch(function () {
+        showError(form, SEND_FAIL);
+      }).then(function () {
+        delete form.dataset.sending;
+        setBusy(form, false);
+      });
+    });
+  });
+
+  function focusDone(wrap) {
+    var done = $('[data-done]', wrap);
+    if (done) done.focus({ preventScroll: true });
+  }
+
+  /* Prefill from a link like r3ply.xyz/?handle=yourproject (handy in cold DMs). */
+  try {
+    var preset = parseHandle(new URLSearchParams(location.search).get('handle'));
+    if (preset) $$('input[name="handle"]').forEach(function (input) { input.value = preset; });
+  } catch (e) { /* ignore */ }
+
+  /* "Get my free strategy" buttons go straight to the form and put the cursor in the handle field. */
+  var formCard = $('#get-strategy');
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('[data-to-form]');
+    if (!link || !formCard) return;
+    e.preventDefault();
+    formCard.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    var input = $('input[name="handle"]', formCard);
+    if (input && !input.closest('form').hidden) setTimeout(function () { input.focus({ preventScroll: true }); }, reduceMotion.matches ? 0 : 450);
+    if (history.replaceState) history.replaceState(null, '', '#strategy');
+  });
+
+  /* ---------- Sticky CTA bar (small screens) ---------- */
   var sticky = $('#sticky');
-  var start = $('#start');
   var footer = $('.footer');
   if (sticky) {
-    var inStart = false;
+    var formsInView = 0;
     var syncSticky = function () {
       var footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
-      var visible = window.scrollY > 640 && !inStart && footerTop > window.innerHeight * 0.9;
+      var visible = window.scrollY > 640 && formsInView === 0 && footerTop > window.innerHeight * 0.9;
       sticky.classList.toggle('is-visible', visible);
     };
-    if (start && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        inStart = entries[0].isIntersecting;
+    if ('IntersectionObserver' in window) {
+      var seen = new Map();
+      var formObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { seen.set(entry.target, entry.isIntersecting); });
+        formsInView = 0;
+        seen.forEach(function (v) { if (v) formsInView++; });
         syncSticky();
-      }, { rootMargin: '-20% 0px -20% 0px' }).observe(start);
+      }, { rootMargin: '-10% 0px -10% 0px' });
+      $$('[data-sform-wrap], #calendly').forEach(function (el) { formObs.observe(el); });
     }
     window.addEventListener('scroll', syncSticky, { passive: true });
     syncSticky();

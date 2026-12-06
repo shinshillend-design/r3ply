@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R3PLY - Daily replies for Web3 teams and founders on X</title>
-  <meta name="description" content="Daily human-written replies for Web3 project accounts and founder accounts on X. See original client analytics, get a free reply strategy for your account, or book a free 30-minute X audit.">
+  <meta name="description" content="Daily human-written replies for Web3 project accounts and founder accounts on X. Send your X handle and get a free reply strategy for your account within 24 hours, built on your own numbers.">
+  <!-- Strategy form endpoint: the Apps Script web app URL (ends in /exec). See setup/strategy-form.gs. -->
+  <meta name="r3ply:strategy-endpoint" content="">
   <link rel="canonical" href="https://r3ply.xyz/">
   <meta property="og:title" content="R3PLY - CT Presence for Web3 Teams and Founders">
   <meta property="og:description" content="Daily human-written replies for Web3 teams and founders. See original client analytics and get a free reply strategy for your account.">
@@ -23,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=2.0">
+  <link rel="stylesheet" href="assets/site.css?v=2.1">
   <script>
     /* Turn on scripted styles early. If site.js never arrives, show everything anyway. */
     document.documentElement.classList.add('js');
@@ -47,7 +49,7 @@
     <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
   </svg>
 
-  <a href="#proof" class="skip-link">Skip to results</a>
+  <a href="#strategy" class="skip-link">Skip to the free strategy form</a>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -55,13 +57,13 @@
       <a href="#top" class="logo" aria-label="R3PLY, back to top">R<span>3</span>PLY</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#proof">Results</a>
-        <a href="#why">Why replies</a>
+        <a href="#strategy">Free strategy</a>
         <a href="#process">How it works</a>
         <a href="#pricing">What’s included</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-right">
-        <a href="#calendly" data-book-call class="btn btn-primary btn-sm">Book my free X audit</a>
+        <a href="#strategy" class="btn btn-primary btn-sm" data-to-form>Get my free strategy</a>
         <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
           <span></span><span></span><span></span>
         </button>
@@ -69,11 +71,11 @@
     </div>
     <div class="nav-sheet" id="nav-sheet" hidden>
       <a href="#proof">Results</a>
-      <a href="#why">Why replies</a>
+      <a href="#strategy">Free strategy</a>
       <a href="#process">How it works</a>
       <a href="#pricing">What’s included</a>
       <a href="#faq">FAQ</a>
-      <a href="#calendly" data-book-call class="btn btn-primary btn-block">Book my free X audit</a>
+      <a href="#strategy" class="btn btn-primary btn-block" data-to-form>Get my free strategy</a>
     </div>
     <span class="nav-progress" aria-hidden="true"></span>
   </header>
@@ -86,11 +88,71 @@
         <p class="hero-tag reveal"><i></i>For Web3 teams and founders on X</p>
         <h1 class="h1 reveal" style="--d:.06s"><span class="ln">Stay visible to the</span> <span class="ln">right people on X.</span> <span class="hl">Keep building.</span></h1>
         <p class="hero-sub reveal" style="--d:.12s">Human-written replies from your project account, your founder account, or both, in the conversations your audience already lives in. We handle the strategy, execution and weekly reporting.</p>
-        <div class="hero-ctas reveal" style="--d:.18s">
-          <a href="#calendly" data-book-call class="btn btn-primary">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="#strategy" class="btn btn-ghost">Get your reply strategy</a>
+        <div class="capture reveal" style="--d:.18s" data-sform-wrap>
+          <form class="capture-form" data-sform="hero" novalidate>
+            <label class="capture-lbl" for="hero-handle">Get a free reply strategy for your account</label>
+            <div class="handle-field">
+              <span class="handle-at" aria-hidden="true">@</span>
+              <input id="hero-handle" name="handle" type="text" placeholder="yourhandle" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" required aria-describedby="hero-handle-note">
+              <button type="submit" class="btn btn-primary">Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <p class="field-err" data-err role="alert"></p>
+            <noscript><p class="field-err">JavaScript is off, so this form can’t send. DM your X handle to <a class="link" href="https://x.com/shynxbt">@shynxbt</a> instead.</p></noscript>
+            <p class="capture-note" id="hero-handle-note">Free. A Google Doc in your X DMs within 24 hours. No account access, no call.</p>
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          </form>
+
+          <form class="capture-more" data-sform="hero-more" data-step2 hidden novalidate>
+            <p class="capture-ok" tabindex="-1"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Got it, <b data-handle-out></b>. Your strategy is in the queue.</span></p>
+            <p class="capture-sub">Three optional questions so it fits where you are:</p>
+            <fieldset class="field">
+              <legend>Are you actively investing in growth? <i>Optional</i></legend>
+              <p class="field-hint" id="hm-inv-hint">Marketing, KOLs, ads or an agency.</p>
+              <div class="chips" aria-describedby="hm-inv-hint">
+              <label class="chip"><input type="radio" name="investing" value="Yes, already spending"><span>Yes, already spending</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Planning to"><span>Planning to</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Not yet"><span>Not yet</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Monthly marketing budget <i>Optional</i></legend>
+              <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$1K-3K"><span>$1K-3K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$3K-10K"><span>$3K-10K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$10K+"><span>$10K+</span></label>
+              <label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="hm-contact">Telegram or email <i>Optional</i></label>
+              <input class="input" id="hm-contact" name="contact" type="text" maxlength="120" placeholder="@telegram or you@project.xyz" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hm-contact-hint">
+              <p class="field-hint" id="hm-contact-hint">In case your X DMs are closed.</p>
+            </div>
+            <p class="field-err" data-err role="alert"></p>
+            <div class="capture-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Send answers</button>
+              <button type="button" class="btn-text" data-skip>Skip</button>
+            </div>
+          </form>
+
+          <div class="done" data-done hidden tabindex="-1">
+            <span class="done-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <div data-done-ok>
+              <p class="done-title">Request in for <b data-handle-out></b></p>
+              <p class="done-text">Your strategy doc lands in your X DMs within 24 hours, from <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>. If you don’t follow us yet, check your message requests.</p>
+            </div>
+            <div data-done-dm hidden>
+              <p class="done-title">One last step, <b data-handle-out></b></p>
+              <p class="done-text">Send your handle to <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a> by DM and your strategy comes back within 24 hours.</p>
+            </div>
+            <div class="done-actions">
+              <a class="btn btn-ghost btn-sm" href="https://x.com/shynxbt" target="_blank" rel="noopener">Open @shynxbt on X</a>
+              <a class="link" href="#calendly" data-book-call>Book a call while you wait</a>
+            </div>
+          </div>
         </div>
-        <p class="hero-note reveal" style="--d:.22s">Not ready for a call? Get a written reply strategy for your account first. No account access, no payment.</p>
+        <a class="hero-alt reveal" style="--d:.22s" href="#calendly" data-book-call>Prefer to talk first? Book a 30-minute call <span aria-hidden="true">&rarr;</span></a>
         <ul class="trust reveal" style="--d:.28s">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Human-written replies</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Posted via X Delegate, no passwords</li>
@@ -106,24 +168,26 @@
             <div class="receipt">
               <p class="rc-brand">R<span>3</span>PLY</p>
               <p class="rc-meta" id="statement-title">Client results statement</p>
-              <p class="rc-meta">6 accounts &middot; Feb - Nov 2026</p>
+              <p class="rc-meta">8 accounts &middot; Feb - Dec 2026</p>
               <hr class="rc-rule">
               <div class="st-head"><span>Account</span><span>Impressions</span></div>
               <ol class="st-lines">
-                <li><a href="#case-multipli"><span class="st-no">01</span><span class="st-name">Multipli Intern<small>B2B DeFi &middot; Sep 25 - Nov 4</small></span><span class="st-amt">319.7K</span></a></li>
-                <li><a href="#case-pb8k"><span class="st-no">02</span><span class="st-name">Personal brand, 8K followers<small>Name withheld &middot; Oct 14 - Nov 1</small></span><span class="st-amt">314.4K</span></a></li>
-                <li><a href="#case-prediction-markets"><span class="st-no">03</span><span class="st-name">Prediction markets brand<small>Name withheld &middot; 8.2× baseline week</small></span><span class="st-amt">84K</span></a></li>
-                <li><a href="#case-web3-brand"><span class="st-no">04</span><span class="st-name">Web3 personal brand<small>Name withheld &middot; Jun 1 - Jul 18</small></span><span class="st-amt">514.1K</span></a></li>
-                <li><a href="#case-gaming"><span class="st-no">05</span><span class="st-name">Web3 gaming project<small>Name withheld &middot; May 3-24</small></span><span class="st-amt">209.6K</span></a></li>
-                <li><a href="#case-injective"><span class="st-no">06</span><span class="st-name">Injective Lounge<small>Community &middot; 3 periods, Feb - Mar</small></span><span class="st-amt">476.9K</span></a></li>
+                <li><a href="#case-trading-app"><span class="st-no">01</span><span class="st-name">Trading app, 27K followers<small>Name withheld &middot; Nov 22 - Dec 5</small></span><span class="st-amt">1M</span></a></li>
+                <li><a href="#case-multipli"><span class="st-no">02</span><span class="st-name">Multipli Intern<small>B2B DeFi &middot; Sep 25 - Dec 5</small></span><span class="st-amt">649.5K</span></a></li>
+                <li><a href="#case-crypto-show"><span class="st-no">03</span><span class="st-name">Crypto show founder<small>Name withheld &middot; trial week</small></span><span class="st-amt">66.5K</span></a></li>
+                <li><a href="#case-pb8k"><span class="st-no">04</span><span class="st-name">Personal brand, 8K followers<small>Name withheld &middot; Oct 14 - Nov 1</small></span><span class="st-amt">314.4K</span></a></li>
+                <li><a href="#case-prediction-markets"><span class="st-no">05</span><span class="st-name">Prediction markets brand<small>Name withheld &middot; 8.2× baseline week</small></span><span class="st-amt">84K</span></a></li>
+                <li><a href="#case-web3-brand"><span class="st-no">06</span><span class="st-name">Web3 personal brand<small>Name withheld &middot; Jun 1 - Jul 18</small></span><span class="st-amt">514.1K</span></a></li>
+                <li><a href="#case-gaming"><span class="st-no">07</span><span class="st-name">Web3 gaming project<small>Name withheld &middot; May 3-24</small></span><span class="st-amt">209.6K</span></a></li>
+                <li><a href="#case-injective"><span class="st-no">08</span><span class="st-name">Injective Lounge<small>Community &middot; 3 periods, Feb - Mar</small></span><span class="st-amt">476.9K</span></a></li>
               </ol>
               <hr class="rc-rule rc-rule--double">
-              <!-- Sum of the six lines above: 319.7 + 314.4 + 84 + 514.1 + 209.6 + 476.9 = 1,918.7K -->
-              <div class="st-total"><span>Total recorded</span><strong><mark>1.9M</mark></strong></div>
-              <p class="st-fine">Account-wide impressions in the tracked windows, added up from the original X analytics screenshots below. Windows differ per account.</p>
+              <!-- Sum of the eight lines above: 1,000 + 649.5 + 66.5 + 314.4 + 84 + 514.1 + 209.6 + 476.9 = 3,315.0K -->
+              <div class="st-total"><span>Total recorded</span><strong><mark>3.3M</mark></strong></div>
+              <p class="st-fine">Account-wide impressions in the tracked windows, added up from the X analytics screenshots and reports below. Windows differ per account.</p>
               <hr class="rc-rule">
               <div class="barcode" aria-hidden="true"></div>
-              <p class="st-foot"><span>13 original screenshots</span><a href="#proof">Open the receipts &darr;</a></p>
+              <p class="st-foot"><span>21 X screenshots, 3 reports</span><a href="#proof">Open the receipts &darr;</a></p>
             </div>
           </div>
         </div>
@@ -141,53 +205,289 @@
           <p class="kicker reveal">Proof of work</p>
           <h2 class="h2 reveal" id="proof-title">Receipts, <span class="hl">not promises.</span></h2>
         </div>
-        <p class="lead reveal" style="--d:.08s">Six client accounts, each with original screenshots from X analytics. Pick an account, read the receipt, then open the screenshot it came from. These are account-wide results from the periods shown, not a promise of identical growth.</p>
+        <p class="lead reveal" style="--d:.08s">Eight client accounts, each with original screenshots from X analytics or our own reports. Pick an account, read the receipt, then open the screenshot it came from. These are account-wide results from the periods shown, not a promise of identical growth.</p>
       </div>
 
       <div class="case-tabs" role="tablist" aria-label="Client accounts" id="case-tabs">
-        <a class="case-tab" role="tab" id="tab-multipli" href="#case-multipli" aria-controls="case-multipli" aria-selected="true">
+        <a class="case-tab" role="tab" id="tab-trading-app" href="#case-trading-app" aria-controls="case-trading-app" aria-selected="true">
           <span class="case-tab-top"><span>01</span><span>Project</span></span>
+          <span class="case-tab-name">Trading app, 27K followers</span>
+          <span class="case-tab-num">1M</span>
+          <span class="case-tab-lbl">impressions in the last 2 weeks</span>
+        </a>
+        <a class="case-tab" role="tab" id="tab-multipli" href="#case-multipli" aria-controls="case-multipli" aria-selected="false">
+          <span class="case-tab-top"><span>02</span><span>Project</span></span>
           <span class="case-tab-name">Multipli Intern</span>
-          <span class="case-tab-num">319.7K</span>
+          <span class="case-tab-num">649.5K</span>
           <span class="case-tab-lbl">impressions, ongoing</span>
         </a>
+        <a class="case-tab" role="tab" id="tab-crypto-show" href="#case-crypto-show" aria-controls="case-crypto-show" aria-selected="false">
+          <span class="case-tab-top"><span>03</span><span>Personal</span></span>
+          <span class="case-tab-name">Crypto show founder</span>
+          <span class="case-tab-num">66.5K</span>
+          <span class="case-tab-lbl">impressions in the trial week</span>
+        </a>
         <a class="case-tab" role="tab" id="tab-pb8k" href="#case-pb8k" aria-controls="case-pb8k" aria-selected="false">
-          <span class="case-tab-top"><span>02</span><span>Personal</span></span>
+          <span class="case-tab-top"><span>04</span><span>Personal</span></span>
           <span class="case-tab-name">Personal brand, 8K followers</span>
           <span class="case-tab-num">314.4K</span>
           <span class="case-tab-lbl">impressions in 19 days</span>
         </a>
         <a class="case-tab" role="tab" id="tab-prediction-markets" href="#case-prediction-markets" aria-controls="case-prediction-markets" aria-selected="false">
-          <span class="case-tab-top"><span>03</span><span>Personal</span></span>
+          <span class="case-tab-top"><span>05</span><span>Personal</span></span>
           <span class="case-tab-name">Prediction markets brand</span>
           <span class="case-tab-num">8.2×</span>
           <span class="case-tab-lbl">impressions vs baseline week</span>
         </a>
         <a class="case-tab" role="tab" id="tab-web3-brand" href="#case-web3-brand" aria-controls="case-web3-brand" aria-selected="false">
-          <span class="case-tab-top"><span>04</span><span>Personal</span></span>
+          <span class="case-tab-top"><span>06</span><span>Personal</span></span>
           <span class="case-tab-name">Web3 personal brand</span>
           <span class="case-tab-num">514.1K</span>
           <span class="case-tab-lbl">impressions in 7 weeks</span>
         </a>
         <a class="case-tab" role="tab" id="tab-gaming" href="#case-gaming" aria-controls="case-gaming" aria-selected="false">
-          <span class="case-tab-top"><span>05</span><span>Project</span></span>
+          <span class="case-tab-top"><span>07</span><span>Project</span></span>
           <span class="case-tab-name">Web3 gaming project</span>
           <span class="case-tab-num">209.6K</span>
           <span class="case-tab-lbl">impressions in 3 weeks</span>
         </a>
         <a class="case-tab" role="tab" id="tab-injective" href="#case-injective" aria-controls="case-injective" aria-selected="false">
-          <span class="case-tab-top"><span>06</span><span>Community</span></span>
+          <span class="case-tab-top"><span>08</span><span>Community</span></span>
           <span class="case-tab-name">Injective Lounge</span>
           <span class="case-tab-num">198.2K</span>
           <span class="case-tab-lbl">peak of 3 measured periods</span>
         </a>
       </div>
 
-      <!-- ================= CASE 01: MULTIPLI INTERN ================= -->
-      <article class="case is-active" id="case-multipli" role="tabpanel" aria-labelledby="tab-multipli" data-case="Multipli Intern · B2B DeFi">
+      <!-- ================= CASE 01: TRADING APP (name withheld) ================= -->
+      <article class="case is-active" id="case-trading-app" role="tabpanel" aria-labelledby="tab-trading-app" data-case="Trading app · 27K followers">
         <header class="case-head">
           <div>
-            <p class="case-kicker"><span>Receipt 01 / 06</span><span>Project account</span><span>Ongoing</span></p>
+            <p class="case-kicker"><span>Receipt 01 / 08</span><span>Project account</span><span>Name withheld</span><span>Ongoing</span></p>
+            <h3 class="case-title">Trading app, 27K followers</h3>
+            <p class="case-sub">Project account &middot; replies since Nov 16, 2026 &middot; identity kept private</p>
+          </div>
+          <div class="views-wrap">
+            <span class="views-lbl" id="views-ta">Tracking window</span>
+            <div class="views" role="group" aria-labelledby="views-ta">
+              <button type="button" data-view-btn="w2" aria-pressed="true">Last 2 weeks</button>
+              <button type="button" data-view-btn="d7" aria-pressed="false">Last 7 days</button>
+              <button type="button" data-view-btn="trial" aria-pressed="false">Trial week</button>
+              <button type="button" data-view-btn="before" aria-pressed="false">Before us</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div class="receipt-wrap">
+            <div class="receipt">
+              <span class="stamp" aria-hidden="true">Ongoing</span>
+              <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 01 of 08</p>
+              <hr class="rc-rule">
+              <p class="rc-client">Trading app</p>
+              <p class="rc-desc">About 27K followers, name withheld</p>
+              <hr class="rc-rule">
+
+              <div class="rc-swap" data-view="w2">
+                <p class="rc-period"><span>Last 2 weeks</span><span>Nov 22 - Dec 5, 2026</span></p>
+                <div class="rc-lead">
+                  <span class="rc-lead-lbl">Impressions</span>
+                  <strong class="rc-lead-val"><mark>1M</mark></strong>
+                  <span class="rc-lead-side"><span class="delta up">+177%</span><br>vs prior 2 weeks</span>
+                </div>
+                <dl class="rc-lines">
+                  <div class="is-strong"><dt>Profile visits <span class="delta up">+48%</span></dt><dd>1.1K</dd></div>
+                  <div class="is-strong"><dt>Engagements <span class="delta up">+59%</span></dt><dd>7.6K</dd></div>
+                  <div><dt>Likes <span class="delta up">+64%</span></dt><dd>5.7K</dd></div>
+                  <div><dt>Replies (X analytics) <span class="delta up">+41%</span></dt><dd>285</dd></div>
+                  <div><dt>Reposts <span class="delta up">+18%</span></dt><dd>205</dd></div>
+                  <div><dt>Bookmarks <span class="delta up">+105%</span></dt><dd>148</dd></div>
+                  <div><dt>Shares <span class="delta up">+100%</span></dt><dd>34</dd></div>
+                  <div><dt>Engagement rate <span class="delta down">-42%</span></dt><dd>0.7%</dd></div>
+                </dl>
+              </div>
+              <div class="rc-swap" data-view="d7" hidden>
+                <p class="rc-period"><span>Last 7 days</span><span>Nov 29 - Dec 5, 2026</span></p>
+                <div class="rc-lead">
+                  <span class="rc-lead-lbl">Impressions</span>
+                  <strong class="rc-lead-val"><mark>600.4K</mark></strong>
+                  <span class="rc-lead-side"><span class="delta up">+44%</span><br>vs prior 7 days</span>
+                </div>
+                <dl class="rc-lines">
+                  <div class="is-strong"><dt>Profile visits <span class="delta up">+4.8%</span></dt><dd>600</dd></div>
+                  <div class="is-strong"><dt>Engagements <span class="delta up">+43%</span></dt><dd>4.4K</dd></div>
+                  <div><dt>Likes <span class="delta up">+55%</span></dt><dd>3.5K</dd></div>
+                  <div><dt>Replies (X analytics) <span class="delta down">-0.6%</span></dt><dd>142</dd></div>
+                  <div><dt>Reposts <span class="delta up">+53%</span></dt><dd>124</dd></div>
+                  <div><dt>Bookmarks <span class="delta up">+38%</span></dt><dd>86</dd></div>
+                  <div><dt>Shares <span class="delta up">+61%</span></dt><dd>21</dd></div>
+                  <div><dt>Engagement rate <span class="delta down">-1%</span></dt><dd>0.7%</dd></div>
+                </dl>
+              </div>
+              <div class="rc-swap" data-view="trial" hidden>
+                <p class="rc-period"><span>Trial week</span><span>Nov 16-21, 2026</span></p>
+                <div class="rc-lead">
+                  <span class="rc-lead-lbl">Impressions</span>
+                  <strong class="rc-lead-val"><mark>272.7K</mark></strong>
+                  <span class="rc-lead-side"><span class="delta up">+683%</span><br>vs prior period</span>
+                </div>
+                <dl class="rc-lines">
+                  <div class="is-strong"><dt>Profile visits <span class="delta up">+188%</span></dt><dd>588</dd></div>
+                  <div class="is-strong"><dt>New follows <span class="delta down">-35%</span></dt><dd>47</dd></div>
+                  <div><dt>Likes <span class="delta up">+415%</span></dt><dd>2.3K</dd></div>
+                  <div><dt>Replies (X analytics) <span class="delta up">+327%</span></dt><dd>141</dd></div>
+                  <div><dt>Reposts <span class="delta up">+22%</span></dt><dd>66</dd></div>
+                  <div><dt>Bookmarks <span class="delta up">+422%</span></dt><dd>47</dd></div>
+                  <div><dt>Shares <span class="delta up">+900%</span></dt><dd>10</dd></div>
+                  <div><dt>Engagement rate <span class="delta down">-53%</span></dt><dd>1.7%</dd></div>
+                </dl>
+              </div>
+              <div class="rc-swap" data-view="before" hidden>
+                <p class="rc-period"><span>2 weeks before us</span><span>Nov 3-16, 2026</span></p>
+                <div class="rc-lead">
+                  <span class="rc-lead-lbl">Impressions</span>
+                  <strong class="rc-lead-val"><mark>196.4K</mark></strong>
+                  <span class="rc-lead-side">the account<br>before replies</span>
+                </div>
+                <dl class="rc-lines">
+                  <div class="is-strong"><dt>Profile visits</dt><dd>946</dd></div>
+                  <div class="is-strong"><dt>Engagements</dt><dd>3.2K</dd></div>
+                  <div><dt>Likes</dt><dd>1.7K</dd></div>
+                  <div><dt>Replies (X analytics)</dt><dd>215</dd></div>
+                  <div><dt>Reposts</dt><dd>253</dd></div>
+                  <div><dt>Bookmarks</dt><dd>67</dd></div>
+                  <div><dt>Shares</dt><dd>12</dd></div>
+                  <div><dt>Engagement rate</dt><dd>1.6%</dd></div>
+                </dl>
+              </div>
+
+              <hr class="rc-rule">
+              <p class="rc-sec">Delivery, from our reports</p>
+              <dl class="rc-lines">
+                <div class="is-strong"><dt>Replies we posted, trial week</dt><dd>389</dd></div>
+                <div><dt>Per day, trial week</dt><dd>56</dd></div>
+                <div class="is-strong"><dt>Replies we posted, week 2</dt><dd>599</dd></div>
+                <div><dt>Per day, week 2</dt><dd>86</dd></div>
+              </dl>
+              <!-- 277,653 (Nov 16-22) + 391,247 (Nov 23-29) = 668,900 impressions on 389 + 599 = 988 replies -->
+              <p class="rc-callout"><b>Reply-only figure:</b> the 988 replies we posted in the first two weeks recorded 668.9K impressions on their own.</p>
+              <hr class="rc-rule">
+              <p class="rc-fine">Account-wide X analytics. “Replies (X analytics)” counts replies the account received, not the replies our team posted.</p>
+              <hr class="rc-rule">
+              <div class="barcode" aria-hidden="true"></div>
+              <p class="rc-meta">Source: 7 X screenshots + 2 reports</p>
+            </div>
+          </div>
+
+          <div>
+            <figure class="evidence">
+              <div class="evidence-bar"><b>Original X analytics</b><span>Figures match the receipt</span></div>
+              <button type="button" class="shot" data-shot data-view="w2"
+                data-range="Last 2 weeks · Nov 22 - Dec 5, 2026"
+                data-stats="1M impressions · 1.1K profile visits · 7.6K engagements · 5.7K likes"
+                aria-label="Enlarge trading app X analytics for the last 2 weeks to Dec 5, 2026">
+                <img src="assets/proof-tradingapp-2weeks.jpg" alt="Trading app X analytics, last 2 weeks to Dec 5, 2026: 1M impressions, 1.1K profile visits, 7.6K engagements" width="1280" height="489" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+              </button>
+              <button type="button" class="shot" data-shot data-view="d7" hidden
+                data-range="Last 7 days · Nov 29 - Dec 5, 2026"
+                data-stats="600.4K impressions · 600 profile visits · 4.4K engagements · 3.5K likes"
+                aria-label="Enlarge trading app X analytics for the last 7 days to Dec 5, 2026">
+                <img src="assets/proof-tradingapp-7days.jpg" alt="Trading app X analytics, last 7 days to Dec 5, 2026: 600.4K impressions, 600 profile visits, 4.4K engagements" width="1280" height="482" loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+              </button>
+              <button type="button" class="shot" data-shot data-view="trial" hidden
+                data-range="Trial week · Nov 16-21, 2026"
+                data-stats="272.7K impressions · 588 profile visits · 47 new follows · 2.3K likes"
+                aria-label="Enlarge trading app X analytics for the trial week, Nov 16 to 21, 2026">
+                <img src="assets/proof-tradingapp-trial.jpg" alt="Trading app X analytics, Nov 16 to 21, 2026: 272.7K impressions, 588 profile visits, 47 new follows" width="1500" height="1361" loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+              </button>
+              <button type="button" class="shot" data-shot data-view="before" hidden
+                data-range="2 weeks before us · Nov 3-16, 2026"
+                data-stats="196.4K impressions · 946 profile visits · 3.2K engagements · 27.2K followers"
+                aria-label="Enlarge trading app X analytics for the 2 weeks before replies, Nov 3 to 16, 2026">
+                <img src="assets/proof-tradingapp-before.jpg" alt="Trading app X analytics, Nov 3 to 16, 2026, before replies: 196.4K impressions, 946 profile visits" width="1203" height="1280" loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+              </button>
+              <figcaption class="evidence-cap" data-view="w2">Last 2 weeks, Nov 22 - Dec 5, 2026. X compares it with the 2 weeks before, which already include our trial week.</figcaption>
+              <figcaption class="evidence-cap" data-view="d7" hidden>Last 7 days, Nov 29 - Dec 5, 2026, compared with the week before.</figcaption>
+              <figcaption class="evidence-cap" data-view="trial" hidden>Trial week, Nov 16-21, 2026. Replies started on the evening of Nov 16.</figcaption>
+              <figcaption class="evidence-cap" data-view="before" hidden>The 2 weeks before replies, Nov 3-16, 2026: 196.4K impressions on a 27.2K follower account. Switch windows to compare.</figcaption>
+            </figure>
+
+            <div class="case-notes">
+              <p class="case-work">Replies from the project account of a trading app with about 27K followers. The trial week averaged 56 replies a day against a target of 50, and from Nov 24 the target went up to 75 a day. <b>In the last 2 weeks to Dec 5 the account recorded 1M impressions,</b> up 177%, and 1.1K profile visits, up 48%.</p>
+
+              <p class="more-k">More from this account</p>
+              <div class="more-shots">
+                <figure class="wide">
+                  <button type="button" class="shot" data-shot
+                    data-range="Before and after · Sep - Dec 2026"
+                    data-stats="The red arrow is the day replies started. Everything left of it is the account before replies."
+                    aria-label="Enlarge the before and after impressions chart">
+                    <img src="assets/proof-tradingapp-before-after.jpg" alt="Trading app daily impressions and new follows from September to December 2026, with a red arrow on the day replies started" width="1280" height="555" loading="lazy" decoding="async">
+                    <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+                  </button>
+                  <figcaption><b>Before and after.</b> The red arrow is the day we started; everything to the left of it is the account before replies.</figcaption>
+                </figure>
+                <figure>
+                  <button type="button" class="shot" data-shot
+                    data-range="Best day so far · Nov 30, 2026"
+                    data-stats="130,608 impressions in one day"
+                    aria-label="Enlarge the best day so far, Nov 30, 2026">
+                    <img src="assets/proof-tradingapp-bestday.jpg" alt="Trading app X analytics tooltip for Nov 30, 2026: 130,608 impressions, 7 new follows" width="600" height="447" loading="lazy" decoding="async">
+                    <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+                  </button>
+                  <figcaption><b>Best day so far:</b> Nov 30, with 130,608 impressions.</figcaption>
+                </figure>
+                <figure>
+                  <button type="button" class="shot" data-shot
+                    data-range="Top reply of the trial week · Nov 20, 2026"
+                    data-stats="59.3K views · 889 likes, under a large news account"
+                    aria-label="Enlarge the top reply of the trial week">
+                    <img src="assets/proof-tradingapp-top-reply.jpg" alt="Reply from the trading app account, name hidden: bad actor but a great investor. 59.3K views, 889 likes" width="745" height="258" loading="lazy" decoding="async">
+                    <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+                  </button>
+                  <figcaption><b>Top reply of the trial week:</b> 59.3K views and 889 likes, under a large news account.</figcaption>
+                </figure>
+                <figure>
+                  <button type="button" class="shot" data-shot
+                    data-range="Our reply tracker · Nov 16-22, 2026"
+                    data-stats="389 replies · 277,653 impressions on those replies · 56 replies a day"
+                    aria-label="Enlarge our reply tracker for the trial week">
+                    <img src="assets/proof-tradingapp-tracker-trial.jpg" alt="R3PLY reply tracker for Nov 16 to 22, 2026: 389 replies, 277,653 impressions, 714 impressions per reply, 56 replies per day" width="1280" height="663" loading="lazy" decoding="async">
+                    <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+                  </button>
+                  <figcaption><b>Our tracker, trial week:</b> 389 replies, 277,653 impressions on them.</figcaption>
+                </figure>
+                <figure>
+                  <button type="button" class="shot" data-shot
+                    data-range="Our weekly report · Nov 23-29, 2026 (name hidden)"
+                    data-stats="599 replies · 391,247 impressions on those replies · 86 replies a day"
+                    aria-label="Enlarge our week 2 report, name hidden">
+                    <img src="assets/proof-tradingapp-week2-report.jpg" alt="R3PLY weekly report for Nov 23 to 29, 2026 with the account name hidden: 599 replies, 391,247 impressions, 86 replies per day" width="1190" height="1290" loading="lazy" decoding="async">
+                    <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+                  </button>
+                  <figcaption><b>Our report, week 2:</b> 599 replies, 391,247 impressions on them, up 41%.</figcaption>
+                </figure>
+              </div>
+
+              <details class="fine">
+                <summary>How to read this case</summary>
+                <p>X compares each window with the period of the same length before it. For the last 2 weeks that period is Nov 8-21, which already includes the trial week, so the +177% understates the change from before replies. The “2 weeks before us” screenshot, Nov 3-16, also includes the evening of Nov 16, when the first session ran. Engagement rate fell as reach grew. Reply-only impressions come from our own reports: X’s view counts on each reply when the report was pulled, so they keep growing after.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= CASE 02: MULTIPLI INTERN ================= -->
+      <article class="case" id="case-multipli" role="tabpanel" aria-labelledby="tab-multipli" data-case="Multipli Intern · B2B DeFi">
+        <header class="case-head">
+          <div>
+            <p class="case-kicker"><span>Receipt 02 / 08</span><span>Project account</span><span>Ongoing</span></p>
             <h3 class="case-title"><img src="assets/avatar-multipli.png" alt="" width="44" height="44">Multipli Intern</h3>
             <p class="case-sub">B2B DeFi protocol &middot; dedicated intern account <a class="link" href="https://x.com/intern_multipli" target="_blank" rel="noopener">@intern_multipli</a></p>
           </div>
@@ -195,7 +495,8 @@
             <span class="views-lbl" id="views-multipli">Tracking window</span>
             <div class="views" role="group" aria-labelledby="views-multipli">
               <button type="button" data-view-btn="alltime" aria-pressed="true">All time so far</button>
-              <button type="button" data-view-btn="month" aria-pressed="false">Last month</button>
+              <button type="button" data-view-btn="month2" aria-pressed="false">Month 2</button>
+              <button type="button" data-view-btn="month" aria-pressed="false">Oct 4 - Nov 4</button>
               <button type="button" data-view-btn="week1" aria-pressed="false">Week 1</button>
             </div>
           </div>
@@ -206,33 +507,50 @@
             <div class="receipt">
               <span class="stamp" aria-hidden="true">Ongoing</span>
               <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
-              <p class="rc-meta rc-meta--left">Results receipt &middot; 01 of 06</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 02 of 08</p>
               <hr class="rc-rule">
               <p class="rc-client">Multipli Intern</p>
               <p class="rc-desc">B2B DeFi protocol, intern account</p>
               <hr class="rc-rule">
 
               <div class="rc-swap" data-view="alltime">
-                <p class="rc-period"><span>All time so far</span><span>Sep 25 - Nov 4, 2026</span></p>
+                <p class="rc-period"><span>All time so far</span><span>Sep 25 - Dec 5, 2026</span></p>
                 <div class="rc-lead">
                   <span class="rc-lead-lbl">Impressions</span>
-                  <strong class="rc-lead-val"><mark>319.7K</mark></strong>
-                  <span class="rc-lead-side"><span class="delta up">+188%</span><br>vs prior period</span>
+                  <strong class="rc-lead-val"><mark>649.5K</mark></strong>
+                  <span class="rc-lead-side"><span class="delta up">+214%</span><br>vs prior period</span>
                 </div>
                 <dl class="rc-lines">
-                  <div class="is-strong"><dt>Profile visits <span class="delta up">+188%</span></dt><dd>909</dd></div>
-                  <div class="is-strong"><dt>Engagements <span class="delta up">+158%</span></dt><dd>2.8K</dd></div>
-                  <div><dt>Likes</dt><dd>1.5K</dd></div>
-                  <div><dt>Replies (X analytics)</dt><dd>282</dd></div>
-                  <div><dt>Reposts</dt><dd>17</dd></div>
-                  <div><dt>Bookmarks</dt><dd>30</dd></div>
-                  <div><dt>Shares</dt><dd>2</dd></div>
-                  <div><dt>Engagement rate</dt><dd>0.8%</dd></div>
+                  <div class="is-strong"><dt>Profile visits <span class="delta up">+135%</span></dt><dd>1.4K</dd></div>
+                  <div class="is-strong"><dt>Engagements <span class="delta up">+148%</span></dt><dd>5.5K</dd></div>
+                  <div><dt>Likes <span class="delta up">+180%</span></dt><dd>3.4K</dd></div>
+                  <div><dt>Replies (X analytics) <span class="delta up">+45%</span></dt><dd>473</dd></div>
+                  <div><dt>Reposts <span class="delta up">+135%</span></dt><dd>47</dd></div>
+                  <div><dt>Bookmarks <span class="delta up">+231%</span></dt><dd>73</dd></div>
+                  <div><dt>Shares <span class="delta up">+66%</span></dt><dd>5</dd></div>
+                  <div><dt>Engagement rate <span class="delta down">-21%</span></dt><dd>0.8%</dd></div>
                 </dl>
               </div>
-
+              <div class="rc-swap" data-view="month2" hidden>
+                <p class="rc-period"><span>Month 2</span><span>Nov 5 - Dec 5, 2026</span></p>
+                <div class="rc-lead">
+                  <span class="rc-lead-lbl">Impressions</span>
+                  <strong class="rc-lead-val"><mark>324.7K</mark></strong>
+                  <span class="rc-lead-side"><span class="delta up">+31%</span><br>vs month 1</span>
+                </div>
+                <dl class="rc-lines">
+                  <div class="is-strong"><dt>Profile visits <span class="delta down">-23%</span></dt><dd>555</dd></div>
+                  <div class="is-strong"><dt>Engagements <span class="delta up">+23%</span></dt><dd>2.6K</dd></div>
+                  <div><dt>Likes <span class="delta up">+52%</span></dt><dd>1.8K</dd></div>
+                  <div><dt>Replies (X analytics) <span class="delta down">-9.6%</span></dt><dd>188</dd></div>
+                  <div><dt>Reposts <span class="delta up">+233%</span></dt><dd>30</dd></div>
+                  <div><dt>Bookmarks <span class="delta up">+95%</span></dt><dd>43</dd></div>
+                  <div><dt>Shares <span class="delta up">+200%</span></dt><dd>3</dd></div>
+                  <div><dt>Engagement rate <span class="delta down">-6.5%</span></dt><dd>0.8%</dd></div>
+                </dl>
+              </div>
               <div class="rc-swap" data-view="month" hidden>
-                <p class="rc-period"><span>Last month</span><span>Oct 4 - Nov 4, 2026</span></p>
+                <p class="rc-period"><span>Oct 4 - Nov 4</span><span>Oct 4 - Nov 4, 2026</span></p>
                 <div class="rc-lead">
                   <span class="rc-lead-lbl">Impressions</span>
                   <strong class="rc-lead-val"><mark>248.8K</mark></strong>
@@ -249,7 +567,6 @@
                   <div><dt>Engagement rate</dt><dd>0.8%</dd></div>
                 </dl>
               </div>
-
               <div class="rc-swap" data-view="week1" hidden>
                 <p class="rc-period"><span>Week 1</span><span>Sep 25 - Oct 1, 2026</span></p>
                 <div class="rc-lead">
@@ -277,10 +594,10 @@
                 <div><dt>Planned per day</dt><dd>50</dd></div>
               </dl>
               <hr class="rc-rule">
-              <p class="rc-fine">Account-wide X analytics. “Replies (X analytics)” counts replies the account received, not the replies our team posted. Nov 4 is a partial day.</p>
+              <p class="rc-fine">Account-wide X analytics. “Replies (X analytics)” counts replies the account received, not the replies our team posted.</p>
               <hr class="rc-rule">
               <div class="barcode" aria-hidden="true"></div>
-              <p class="rc-meta">Source: 3 original screenshots</p>
+              <p class="rc-meta">Source: 4 original screenshots</p>
             </div>
           </div>
 
@@ -288,33 +605,45 @@
             <figure class="evidence">
               <div class="evidence-bar"><b>Original X analytics</b><span>Figures match the receipt</span></div>
               <button type="button" class="shot" data-shot data-view="alltime"
-                data-range="All time so far · Sep 25 - Nov 4, 2026"
-                data-stats="319.7K impressions · 909 profile visits · 2.8K engagements · 1.5K likes"
-                aria-label="Enlarge Multipli Intern all-time X analytics screenshot, Sep 25 to Nov 4, 2026">
-                <img src="assets/proof-multipli-alltime.jpg" alt="Multipli Intern X analytics, Sep 25 to Nov 4, 2026: 319.7K impressions, 909 profile visits, 2.8K engagements" width="1416" height="967" decoding="async">
+                data-range="All time so far · Sep 25 - Dec 5, 2026"
+                data-stats="649.5K impressions · 1.4K profile visits · 5.5K engagements · 392 followers"
+                aria-label="Enlarge Multipli Intern all-time X analytics, Sep 25 to Dec 5, 2026">
+                <img src="assets/proof-multipli-alltime-dec5.jpg" alt="Multipli Intern X analytics, Sep 25 to Dec 5, 2026: 649.5K impressions, 1.4K profile visits, 5.5K engagements, 392 followers" width="997" height="1222" loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+              </button>
+              <button type="button" class="shot" data-shot data-view="month2" hidden
+                data-range="Month 2 · Nov 5 - Dec 5, 2026"
+                data-stats="324.7K impressions · 555 profile visits · 2.6K engagements · 1.8K likes"
+                aria-label="Enlarge Multipli Intern month 2 X analytics, Nov 5 to Dec 5, 2026">
+                <img src="assets/proof-multipli-month2.jpg" alt="Multipli Intern X analytics, Nov 5 to Dec 5, 2026: 324.7K impressions, 555 profile visits, 2.6K engagements" width="1021" height="1186" loading="lazy" decoding="async">
                 <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
               </button>
               <button type="button" class="shot" data-shot data-view="month" hidden
-                data-range="Last month · Oct 4 - Nov 4, 2026"
+                data-range="Oct 4 - Nov 4, 2026"
                 data-stats="248.8K impressions · 723 profile visits · 2.2K engagements · 1.2K likes"
-                aria-label="Enlarge Multipli Intern last-month X analytics screenshot, Oct 4 to Nov 4, 2026">
+                aria-label="Enlarge Multipli Intern X analytics, Oct 4 to Nov 4, 2026">
                 <img src="assets/proof-multipli-lastmonth.jpg" alt="Multipli Intern X analytics, Oct 4 to Nov 4, 2026: 248.8K impressions, 723 profile visits, 2.2K engagements" width="1451" height="966" loading="lazy" decoding="async">
                 <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
               </button>
               <button type="button" class="shot" data-shot data-view="week1" hidden
                 data-range="Week 1 · Sep 25 - Oct 1, 2026"
                 data-stats="340 replies delivered · 51.9K impressions · 139 profile visits · 478 engagements"
-                aria-label="Enlarge Multipli Intern Week 1 X analytics screenshot, Sep 25 to Oct 1, 2026">
+                aria-label="Enlarge Multipli Intern Week 1 X analytics, Sep 25 to Oct 1, 2026">
                 <img src="assets/proof-multipli-week1.jpg" alt="Multipli Intern X analytics, Sep 25 to Oct 1, 2026: 51.9K impressions, 139 profile visits, 478 engagements" width="1276" height="993" loading="lazy" decoding="async">
                 <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
               </button>
-              <figcaption class="evidence-cap" data-view="alltime">All time so far, Sep 25 - Nov 4, 2026. The impressions, follows and Posts and Replies charts all cover the full period.</figcaption>
-              <figcaption class="evidence-cap" data-view="month" hidden>Last month, Oct 4 - Nov 4, 2026. X’s comparison period overlaps the first nine days of our work, so it already includes reply activity.</figcaption>
+              <figcaption class="evidence-cap" data-view="alltime">All time so far, Sep 25 - Dec 5, 2026. The account now has 392 followers.</figcaption>
+              <figcaption class="evidence-cap" data-view="month2" hidden>Month 2, Nov 5 - Dec 5, 2026. Impressions grew 31% while profile visits fell 23%, and the plan changed because of it.</figcaption>
+              <figcaption class="evidence-cap" data-view="month" hidden>Oct 4 - Nov 4, 2026. X’s comparison period overlaps the first nine days of our work, so it already includes reply activity.</figcaption>
               <figcaption class="evidence-cap" data-view="week1" hidden>Week 1 report, Sep 25 - Oct 1, 2026. The 53 Replies figure in X analytics is separate from the 340 replies our team posted that week.</figcaption>
             </figure>
 
             <div class="case-notes">
-              <p class="case-work">Reply presence for the dedicated intern account of Multipli.fi, a DeFi protocol that reported crossing $500M+ in TVL in September 2026. We started on Sep 25 with a trial week, then continued with daily replies and weekly reporting. <b>The plan: 50 replies a day</b> under other people’s posts about DeFi, major or trending news, the Clarity Act, crypto and tokenization, with daily quality checks and a weekly X analytics report.</p>
+              <p class="case-work">Reply presence for the dedicated intern account of Multipli.fi, a DeFi protocol that reported crossing $500M+ in TVL in September 2026. We started on Sep 25 with a trial week, then continued with daily replies and weekly reporting. <b>The plan: 50 replies a day</b> under other people’s posts about DeFi, major or trending news, the Clarity Act, crypto and tokenization. Since we started, the account went from about 260 to 392 followers.</p>
+              <div class="report-note">
+                <p class="report-note-k">From our month 2 report to the client</p>
+                <p>Impressions grew in month 2 but profile visits fell, so from Dec 4 we started replying more under news accounts. If December doesn’t beat 750 profile visits, the next week is on us.</p>
+              </div>
               <div class="quote">
                 <blockquote>
                   “Great work here! I’m gonna give intern a multipli badge this week.”
@@ -329,18 +658,90 @@
               </div>
               <details class="fine">
                 <summary>How to read this case</summary>
-                <p>X compares each window with the period before it, so the percentages in each screenshot differ. For Week 1, X displays roughly +6K% impression growth and +1K% growth in both profile visits and engagements versus its comparison period; these are rounded platform comparisons, separate from the 340 replies delivered. The TVL figure describes the client protocol, not a result of our replies.</p>
+                <p>X compares each window with the period before it, so the percentages in each screenshot differ. The starting follower count (about 260) comes from our report; the screenshot shows the current 392. For Week 1, X displays roughly +6K% impression growth and +1K% growth in both profile visits and engagements versus its comparison period; these are rounded platform comparisons, separate from the 340 replies delivered. The TVL figure describes the client protocol, not a result of our replies.</p>
               </details>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- ================= CASE 02: PERSONAL BRAND, 8K ================= -->
+      <!-- ================= CASE 03: CRYPTO SHOW FOUNDER (name withheld) ================= -->
+      <article class="case" id="case-crypto-show" role="tabpanel" aria-labelledby="tab-crypto-show" data-case="Crypto show founder · personal brand">
+        <header class="case-head">
+          <div>
+            <p class="case-kicker"><span>Receipt 03 / 08</span><span>Personal brand</span><span>Name withheld</span></p>
+            <h3 class="case-title">Crypto show founder</h3>
+            <p class="case-sub">Founder’s personal account &middot; trial week &middot; Nov 23-29, 2026</p>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div class="receipt-wrap">
+            <div class="receipt">
+              <span class="stamp" aria-hidden="true">NDA</span>
+              <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 03 of 08</p>
+              <hr class="rc-rule">
+              <p class="rc-client">Crypto show founder</p>
+              <p class="rc-desc">Personal brand, name withheld</p>
+              <hr class="rc-rule">
+              <p class="rc-period"><span>Trial week</span><span>Nov 23-29, 2026</span></p>
+              <div class="rc-lead">
+                <span class="rc-lead-lbl">Impressions</span>
+                <strong class="rc-lead-val"><mark>66.5K</mark></strong>
+                <span class="rc-lead-side">4.6K on day 1,<br>18K on Nov 28</span>
+              </div>
+              <dl class="rc-lines">
+                <div class="is-strong"><dt>Profile visits</dt><dd>100</dd></div>
+                <div class="is-strong"><dt>New follows</dt><dd>28</dd></div>
+                <div><dt>Followers, net</dt><dd>+20</dd></div>
+                <div><dt>Likes</dt><dd>428</dd></div>
+                <div><dt>Best reply</dt><dd>10,089 views</dd></div>
+              </dl>
+              <hr class="rc-rule">
+              <p class="rc-sec">Delivery, trial week</p>
+              <dl class="rc-lines">
+                <div class="is-strong"><dt>Replies we posted</dt><dd>210</dd></div>
+                <div><dt>Target per day</dt><dd>30</dd></div>
+                <div><dt>Full days on target</dt><dd>6 of 6</dd></div>
+              </dl>
+              <hr class="rc-rule">
+              <p class="rc-fine">Impressions, likes, profile visits and follows come from the account’s X analytics for the week. Nov 23 covers the evening only, the trial’s first session.</p>
+              <hr class="rc-rule">
+              <div class="barcode" aria-hidden="true"></div>
+              <p class="rc-meta">Source: our trial week report</p>
+            </div>
+          </div>
+
+          <div>
+            <figure class="evidence">
+              <div class="evidence-bar"><b>Our trial week report</b><span>Name hidden</span></div>
+              <button type="button" class="shot" data-shot
+                data-range="Trial week · Nov 23-29, 2026 (name hidden)"
+                data-stats="210 replies · 66,506 impressions · 428 likes · +20 followers, net (28 new)"
+                aria-label="Enlarge the crypto show founder trial week report, name hidden">
+                <img src="assets/proof-cryptoshow-trial-report.jpg" alt="R3PLY trial week report for Nov 23 to 29, 2026 with the account name hidden: 210 replies, 66,506 impressions, 428 likes, 20 net new followers" width="1190" height="1290" loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg>Enlarge</span>
+              </button>
+              <figcaption class="evidence-cap">Our report for the trial week, with the account name hidden. Daily reach grew from 4,575 on the first evening to 17,975 on Nov 28.</figcaption>
+            </figure>
+
+            <div class="case-notes">
+              <p class="case-work">A trial week on the personal account of a crypto show founder: <b>210 replies at 30 a day,</b> on target every full day. The best reply reached 10,089 views under a prediction market account, and the top 3 replies all sat under big news and prediction market accounts. Four of the people we replied to replied back.</p>
+              <details class="fine">
+                <summary>How to read this case</summary>
+                <p>Impressions, likes, profile visits and follows cover the whole account, but the week’s activity was the replies, so nearly all of it comes from them. Replies per day come from the X content export. The first day, Nov 23, covers the evening window only. This is a single trial week, so read it as a starting point rather than a trend.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= CASE 04: PERSONAL BRAND, 8K ================= -->
       <article class="case" id="case-pb8k" role="tabpanel" aria-labelledby="tab-pb8k" data-case="Personal brand · 8K followers">
         <header class="case-head">
           <div>
-            <p class="case-kicker"><span>Receipt 02 / 06</span><span>Personal brand</span><span>Name withheld</span></p>
+            <p class="case-kicker"><span>Receipt 04 / 08</span><span>Personal brand</span><span>Name withheld</span></p>
             <h3 class="case-title">Personal brand, 8K followers</h3>
             <p class="case-sub">Reply presence trial &middot; identity kept private</p>
           </div>
@@ -359,7 +760,7 @@
             <div class="receipt">
               <span class="stamp" aria-hidden="true">NDA</span>
               <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
-              <p class="rc-meta rc-meta--left">Results receipt &middot; 02 of 06</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 04 of 08</p>
               <hr class="rc-rule">
               <p class="rc-client">Personal brand</p>
               <p class="rc-desc">Around 8K followers, name withheld</p>
@@ -479,11 +880,11 @@
         </div>
       </article>
 
-      <!-- ================= CASE 03: PREDICTION MARKETS ================= -->
+      <!-- ================= CASE 05: PREDICTION MARKETS ================= -->
       <article class="case" id="case-prediction-markets" role="tabpanel" aria-labelledby="tab-prediction-markets" data-case="Prediction markets personal brand">
         <header class="case-head">
           <div>
-            <p class="case-kicker"><span>Receipt 03 / 06</span><span>Personal brand</span><span>Name withheld</span></p>
+            <p class="case-kicker"><span>Receipt 05 / 08</span><span>Personal brand</span><span>Name withheld</span></p>
             <h3 class="case-title">Prediction markets personal brand</h3>
             <p class="case-sub">Prediction markets niche &middot; one-week trial &middot; Sep 26 - Oct 2, 2026</p>
           </div>
@@ -501,7 +902,7 @@
             <div class="receipt">
               <span class="stamp" aria-hidden="true">NDA</span>
               <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
-              <p class="rc-meta rc-meta--left">Results receipt &middot; 03 of 06</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 05 of 08</p>
               <hr class="rc-rule">
               <p class="rc-client">Prediction markets brand</p>
               <p class="rc-desc">Personal brand, name withheld</p>
@@ -565,11 +966,11 @@
         </div>
       </article>
 
-      <!-- ================= CASE 04: WEB3 PERSONAL BRAND ================= -->
+      <!-- ================= CASE 06: WEB3 PERSONAL BRAND ================= -->
       <article class="case" id="case-web3-brand" role="tabpanel" aria-labelledby="tab-web3-brand" data-case="Web3 personal brand">
         <header class="case-head">
           <div>
-            <p class="case-kicker"><span>Receipt 04 / 06</span><span>Personal brand</span><span>Name withheld</span></p>
+            <p class="case-kicker"><span>Receipt 06 / 08</span><span>Personal brand</span><span>Name withheld</span></p>
             <h3 class="case-title">Web3 personal brand</h3>
             <p class="case-sub">Seven weeks tracked &middot; Jun 1 - Jul 18, 2026</p>
           </div>
@@ -580,7 +981,7 @@
             <div class="receipt">
               <span class="stamp" aria-hidden="true">NDA</span>
               <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
-              <p class="rc-meta rc-meta--left">Results receipt &middot; 04 of 06</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 06 of 08</p>
               <hr class="rc-rule">
               <p class="rc-client">Web3 personal brand</p>
               <p class="rc-desc">Personal brand, name withheld</p>
@@ -629,11 +1030,11 @@
         </div>
       </article>
 
-      <!-- ================= CASE 05: WEB3 GAMING ================= -->
+      <!-- ================= CASE 07: WEB3 GAMING ================= -->
       <article class="case" id="case-gaming" role="tabpanel" aria-labelledby="tab-gaming" data-case="Web3 gaming project">
         <header class="case-head">
           <div>
-            <p class="case-kicker"><span>Receipt 05 / 06</span><span>Project account</span><span>Name withheld</span></p>
+            <p class="case-kicker"><span>Receipt 07 / 08</span><span>Project account</span><span>Name withheld</span></p>
             <h3 class="case-title">Web3 gaming project</h3>
             <p class="case-sub">Web3 gaming &middot; three weeks tracked &middot; May 3-24, 2026</p>
           </div>
@@ -644,7 +1045,7 @@
             <div class="receipt">
               <span class="stamp" aria-hidden="true">NDA</span>
               <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
-              <p class="rc-meta rc-meta--left">Results receipt &middot; 05 of 06</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 07 of 08</p>
               <hr class="rc-rule">
               <p class="rc-client">Web3 gaming project</p>
               <p class="rc-desc">Project account, name withheld</p>
@@ -693,11 +1094,11 @@
         </div>
       </article>
 
-      <!-- ================= CASE 06: INJECTIVE LOUNGE ================= -->
+      <!-- ================= CASE 08: INJECTIVE LOUNGE ================= -->
       <article class="case" id="case-injective" role="tabpanel" aria-labelledby="tab-injective" data-case="Injective Lounge · Web3 community">
         <header class="case-head">
           <div>
-            <p class="case-kicker"><span>Receipt 06 / 06</span><span>Community account</span><span>3 measured periods</span></p>
+            <p class="case-kicker"><span>Receipt 08 / 08</span><span>Community account</span><span>3 measured periods</span></p>
             <h3 class="case-title">Injective Lounge</h3>
             <p class="case-sub">Web3 community &middot; February - March 2026</p>
           </div>
@@ -715,7 +1116,7 @@
           <div class="receipt-wrap">
             <div class="receipt">
               <p class="rc-brand rc-brand--sm">R<span>3</span>PLY</p>
-              <p class="rc-meta rc-meta--left">Results receipt &middot; 06 of 06</p>
+              <p class="rc-meta rc-meta--left">Results receipt &middot; 08 of 08</p>
               <hr class="rc-rule">
               <p class="rc-client">Injective Lounge</p>
               <p class="rc-desc">Web3 community account</p>
@@ -827,17 +1228,116 @@
     </div>
   </section>
 
-  <!-- CTA BAND: the low-friction step right after the proof -->
-  <section class="sec band" aria-labelledby="band-title">
+  <!-- FREE REPLY STRATEGY: the main offer -->
+  <section class="sec strategy" id="strategy" aria-labelledby="strategy-title">
     <div class="wrap">
-      <div class="band-in reveal">
+      <div class="sec-head">
         <div>
-          <h2 class="band-title" id="band-title">Seen the receipts? Get the plan for your account.</h2>
-          <p class="band-text">Book the free 30-minute X audit, or get a written reply strategy by DM first. No account access, no payment.</p>
+          <p class="kicker reveal">Free reply strategy</p>
+          <h2 class="h2 reveal" id="strategy-title">Seen the receipts? <span class="hl">Get your plan.</span></h2>
         </div>
-        <div class="band-ctas">
-          <a href="#calendly" data-book-call class="btn btn-ink">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="#strategy" class="btn btn-outline-ink">Get your reply strategy</a>
+        <p class="lead reveal" style="--d:.08s">Send your X handle. Within 24 hours a Google Doc lands in your X DMs with the reply plan we’d run for your account, built on your own numbers. No account access, no call, no payment.</p>
+      </div>
+
+      <div class="strategy-grid">
+        <div class="strategy-what">
+          <figure class="docmock reveal" aria-label="Preview of the reply strategy doc, with the account-specific parts hidden">
+            <div class="doc">
+              <div class="doc-bar" aria-hidden="true"><i></i><i></i><i></i><span>Google Doc</span></div>
+              <div class="doc-page" aria-hidden="true">
+                <p class="doc-title">Yourproject reply strategy by r3ply</p>
+                <p class="doc-sub">made by @shynxbt for @yourproject</p>
+                <p class="doc-h">tl;dr</p>
+                <p><b>the goal:</b> more of your future users following @yourproject organically, without you posting more</p>
+                <p><b>where you are now:</b> your posts average <i class="rd" style="--w:3.2em"></i> views, the accounts your future users read average <i class="rd" style="--w:3em"></i> views per post</p>
+                <p><b>the plan:</b> we reply as @yourproject <i class="rd" style="--w:1.6em"></i> times a day under those accounts</p>
+                <p class="doc-h">5 replies we wrote as you</p>
+                <ul class="doc-list">
+                  <li><i class="rd" style="--w:9em"></i><br><i class="rd rd--ink" style="--w:15em"></i></li>
+                  <li><i class="rd" style="--w:8em"></i><br><i class="rd rd--ink" style="--w:12em"></i></li>
+                </ul>
+                <p class="doc-h">the accounts we’d reply under</p>
+                <table class="doc-table">
+                  <thead><tr><th>handle</th><th>followers</th><th>avg views per post</th></tr></thead>
+                  <tbody>
+                    <tr><td><i class="rd rd--link" style="--w:6em"></i></td><td><i class="rd" style="--w:2.4em"></i></td><td><i class="rd" style="--w:2.2em"></i></td></tr>
+                    <tr><td><i class="rd rd--link" style="--w:7em"></i></td><td><i class="rd" style="--w:2em"></i></td><td><i class="rd" style="--w:2.6em"></i></td></tr>
+                    <tr><td><i class="rd rd--link" style="--w:5em"></i></td><td><i class="rd" style="--w:2.6em"></i></td><td><i class="rd" style="--w:2em"></i></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <span class="doc-tag" aria-hidden="true">Filled in for your account</span>
+            </div>
+          </figure>
+
+          <ol class="inside">
+            <li class="reveal"><b>Your numbers vs. theirs</b><span>How your posts compare with the accounts your future users already read.</span></li>
+            <li class="reveal" style="--d:.05s"><b>The accounts to reply under</b><span>Personal accounts in your niche, grouped, with followers and average views per post.</span></li>
+            <li class="reveal" style="--d:.1s"><b>The plan</b><span>Replies a day, two posting windows for EU and US, and reply types that fit your voice.</span></li>
+            <li class="reveal" style="--d:.15s"><b>Sample replies and safety rules</b><span>Replies written as you under real posts from this week (project accounts), and the rules we’d never break.</span></li>
+          </ol>
+        </div>
+
+        <div class="sform-col">
+          <div class="sform-card reveal" id="get-strategy" data-sform-wrap>
+            <form class="sform" data-sform="strategy" novalidate>
+              <p class="sform-k">Free &middot; delivered within 24 hours</p>
+              <h3 class="h3">Get your reply strategy</h3>
+              <div class="field">
+                <label for="s-handle">Your X handle <i class="req">Required</i></label>
+                <div class="handle-field handle-field--solo">
+                  <span class="handle-at" aria-hidden="true">@</span>
+                  <input id="s-handle" name="handle" type="text" placeholder="yourhandle" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="s-handle-hint">
+                </div>
+                <p class="field-hint" id="s-handle-hint">Project or founder account, both work.</p>
+                <p class="field-err" data-err role="alert"></p>
+              </div>
+            <fieldset class="field">
+              <legend>Are you actively investing in growth? <i>Optional</i></legend>
+              <p class="field-hint" id="sf-inv-hint">Marketing, KOLs, ads or an agency.</p>
+              <div class="chips" aria-describedby="sf-inv-hint">
+              <label class="chip"><input type="radio" name="investing" value="Yes, already spending"><span>Yes, already spending</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Planning to"><span>Planning to</span></label>
+              <label class="chip"><input type="radio" name="investing" value="Not yet"><span>Not yet</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Monthly marketing budget <i>Optional</i></legend>
+              <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$1K-3K"><span>$1K-3K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$3K-10K"><span>$3K-10K</span></label>
+              <label class="chip"><input type="radio" name="budget" value="$10K+"><span>$10K+</span></label>
+              <label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="sf-contact">Telegram or email <i>Optional</i></label>
+              <input class="input" id="sf-contact" name="contact" type="text" maxlength="120" placeholder="@telegram or you@project.xyz" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="sf-contact-hint">
+              <p class="field-hint" id="sf-contact-hint">In case your X DMs are closed.</p>
+            </div>
+              <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+              <button type="submit" class="btn btn-primary btn-block">Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <noscript><p class="field-err">JavaScript is off, so this form can’t send. DM your X handle to <a class="link" href="https://x.com/shynxbt">@shynxbt</a> instead.</p></noscript>
+              <p class="sform-fine">A Google Doc in your X DMs within 24 hours. No account access, no payment.</p>
+            </form>
+            <div class="done" data-done hidden tabindex="-1">
+            <span class="done-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <div data-done-ok>
+              <p class="done-title">Request in for <b data-handle-out></b></p>
+              <p class="done-text">Your strategy doc lands in your X DMs within 24 hours, from <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>. If you don’t follow us yet, check your message requests.</p>
+            </div>
+            <div data-done-dm hidden>
+              <p class="done-title">One last step, <b data-handle-out></b></p>
+              <p class="done-text">Send your handle to <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a> by DM and your strategy comes back within 24 hours.</p>
+            </div>
+            <div class="done-actions">
+              <a class="btn btn-ghost btn-sm" href="https://x.com/shynxbt" target="_blank" rel="noopener">Open @shynxbt on X</a>
+              <a class="link" href="#calendly" data-book-call>Book a call while you wait</a>
+            </div>
+          </div>
+          </div>
+          <a class="sform-alt" href="#calendly" data-book-call>Prefer to talk first? Book a 30-minute call <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </div>
@@ -979,60 +1479,35 @@
             <p>We agree on a 30-day goal before starting, and if we don’t hit it in the first month of the service, we refund the month in full.</p>
           </div>
           <div class="offer-cta reveal">
-            <a href="#calendly" data-book-call class="btn btn-primary">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <p>Scope and pricing are discussed on the call, if R3PLY is a fit.</p>
+            <a href="#strategy" class="btn btn-primary" data-to-form>Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p>Scope and pricing are agreed on a 30-minute call, if R3PLY is a fit. <a class="link" href="#calendly" data-book-call>Book one</a></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- START: the two next steps, side by side -->
-  <section class="sec start" id="start" aria-labelledby="start-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker reveal">Your next step</p>
-          <h2 class="h2 reveal" id="start-title">Two ways to start. <span class="hl">Both free.</span></h2>
-        </div>
-        <p class="lead reveal" style="--d:.08s">Talk it through on a 30-minute call, or get a written reply strategy for your account by DM before you speak to anyone.</p>
+  <!-- CALL: the secondary path -->
+  <section class="sec call" id="calendly" aria-labelledby="call-title">
+    <div class="wrap call-grid">
+      <div class="call-copy">
+        <p class="kicker reveal">Prefer to talk first?</p>
+        <h2 class="h2 reveal" id="call-title">Book a free 30‑minute <span class="em">X audit.</span></h2>
+        <p class="lead reveal" style="--d:.06s">We’ll review your profile and where your audience spends time. You’ll leave with a practical starting point for your reply strategy.</p>
+        <ul class="ticks reveal" style="--d:.1s">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Explore one reply angle that fits your voice</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Discuss the scope and pricing if R3PLY is a fit</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No payment required to book</li>
+        </ul>
+        <p class="call-note reveal" style="--d:.12s">Bring your X handle and the audience you want to reach. You’ll speak with <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>, R3PLY’s founder.</p>
+        <p class="call-note reveal" style="--d:.14s">Rather see the plan first? <a class="link" href="#strategy" data-to-form>Get the free strategy</a> and book after.</p>
       </div>
 
-      <div class="start-grid">
-        <div class="paths">
-          <div class="path path--main reveal">
-            <p class="path-k"><b>A</b>Your free X audit</p>
-            <h3 class="h3">30 minutes. A clearer plan for your presence on X.</h3>
-            <p>We’ll review your profile and where your audience spends time. You’ll leave with a practical starting point for your reply strategy.</p>
-            <ul class="ticks">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Explore one reply angle that fits your voice</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Discuss the scope and pricing if R3PLY is a fit</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>No payment required to book</li>
-            </ul>
-            <p class="path-note">Bring your X handle and the audience you want to reach. You’ll speak with <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a>, R3PLY’s founder. Pick a time in the calendar.</p>
-          </div>
-
-          <div class="path path--alt reveal" id="strategy">
-            <p class="path-k"><b>B</b>Before any call</p>
-            <h3 class="h3">Get a reply strategy for your account first.</h3>
-            <p>Send your X handle and what you’re building. We look at where your target audience already spends time on X, find the gap, and send back a written reply strategy by DM. No account access, no call, no payment.</p>
-            <ol class="ticks">
-              <li><b>1</b>The gap: where your audience is talking and you’re not replying</li>
-              <li><b>2</b>Your ICP and the accounts they already follow</li>
-              <li><b>3</b>The plan: what to reply to, in what voice, and how it brings people to your product</li>
-            </ol>
-            <!-- TODO: point this to the Tally strategy-request form (handle, what you're building, team/personal, Telegram, monthly budget range) -->
-            <a href="https://x.com/shynxbt" target="_blank" rel="noopener" class="btn btn-ghost btn-block" data-strategy-request>Get your reply strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <p class="path-note">Opens the X profile of @shynxbt, R3PLY’s founder. Tap Message and send your handle plus what you’re building.</p>
-          </div>
-        </div>
-
-        <!-- CALENDLY: existing 30-minute event and intake form -->
-        <div class="cal reveal" id="calendly">
-          <div class="cal-bar"><span>Free 30-minute X audit</span><a href="https://calendly.com/shynxbt/shynxbt-reply-guy" target="_blank" rel="noopener">Open in a new tab &nearr;</a></div>
-          <div class="cal-shell" data-calendly>
-            <p data-calendly-status role="status">Available times will appear here.</p>
-          </div>
+      <!-- CALENDLY: existing 30-minute event and intake form -->
+      <div class="cal reveal">
+        <div class="cal-bar"><span>Free 30-minute X audit</span><a href="https://calendly.com/shynxbt/shynxbt-reply-guy" target="_blank" rel="noopener">Open in a new tab &nearr;</a></div>
+        <div class="cal-shell" data-calendly>
+          <p data-calendly-status role="status">Available times will appear here.</p>
         </div>
       </div>
     </div>
@@ -1047,10 +1522,12 @@
         <p class="lead reveal" style="--d:.08s">Something else on your mind? Send a DM to <a class="link" href="https://x.com/shynxbt" target="_blank" rel="noopener">@shynxbt</a> on X.</p>
       </div>
       <div class="faq-list reveal">
+        <details class="faq-item" name="faq"><summary>What’s in the free reply strategy?</summary><div class="faq-a">A Google Doc made for your account: how your posts compare with the accounts your future users already read, the personal accounts we’d reply under with their followers and average views, and the plan, meaning how many replies a day, in which posting windows and in what voice. Project accounts also get sample replies written as them under real posts from that week, plus the brand-safety rules we’d follow. It lands in your X DMs within 24 hours.</div></details>
+        <details class="faq-item" name="faq"><summary>What do you need from me for it?</summary><div class="faq-a">Just your X handle. No account access, no call and no payment. Telegram or email is optional, in case your X DMs are closed.</div></details>
         <details class="faq-item" name="faq"><summary>How do I know it won’t sound like AI or a bot?</summary><div class="faq-a">Because it isn’t. Every reply is written by a human who has studied your posts, your takes, and how you actually talk. In the first week we send drafts for your review, so you can check the voice before anything runs on its own. If a reply ever feels off, we rewrite it, no questions asked.</div></details>
         <details class="faq-item" name="faq"><summary>Is this safe for my account?</summary><div class="faq-a">Every reply is written and posted by a person, through X’s own Delegate feature. No bots, no automation tools, no engagement pods. You keep full control of the account and can remove our access at any time.</div></details>
         <details class="faq-item" name="faq"><summary>How does the Delegate feature work?</summary><div class="faq-a">X’s native Delegate feature lets you authorize a trusted person to post on your account without sharing your password. Everything goes through X’s official system, no third-party tools, no account risk. You keep full control and can revoke access any time.</div></details>
-        <details class="faq-item" name="faq"><summary>How many replies a day?</summary><div class="faq-a">It’s scoped to your goals on the call. In the client reports above, the personal brand ran about 30 replies a day and Multipli’s intern account about 50 a day.</div></details>
+        <details class="faq-item" name="faq"><summary>How many replies a day?</summary><div class="faq-a">It’s scoped to your goals on the call. In the client reports above, the personal brands ran about 30 replies a day, Multipli’s intern account about 50, and the trading app 56 a day in its trial week, then 75 or more.</div></details>
         <details class="faq-item" name="faq"><summary>Can I see replies before they go live?</summary><div class="faq-a">Yes. We can set up a review workflow where you approve replies before they post. Once the voice is dialed in after week one, you can switch to hands-off. Your call, always.</div></details>
         <details class="faq-item" name="faq"><summary>How do you capture my voice?</summary><div class="faq-a">We start with a 30-minute call to understand what you need. Then we study your posts, opinions, humour, phrasing, and how you respond to people to map your voice and tonality. From there, we build a voice profile your writer uses from day one, so the replies already sound exactly like you.</div></details>
         <details class="faq-item" name="faq"><summary>Do you work with project accounts or only founders?</summary><div class="faq-a">Both. We run replies for project accounts, founder accounts, and branded intern accounts like Multipli’s. Many teams start with one account and add the founder later.</div></details>
@@ -1067,7 +1544,10 @@
       <p class="kicker reveal">Ready when you are</p>
       <h2 class="final-title reveal" id="final-title">Own your corner of <span class="hl">CT.</span></h2>
       <p class="lead reveal" style="--d:.08s">The accounts that feel like they’re everywhere are replying every day. We do that part for you, in your voice, and show you the numbers every Sunday.</p>
-      <a href="#calendly" data-book-call class="btn btn-primary reveal" style="--d:.14s">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="final-ctas reveal" style="--d:.14s">
+        <a href="#strategy" class="btn btn-primary" data-to-form>Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#calendly" class="btn btn-ghost" data-book-call>Book a call</a>
+      </div>
     </div>
   </section>
 
@@ -1090,7 +1570,7 @@
   </footer>
 
   <div class="sticky" id="sticky">
-    <a href="#calendly" data-book-call class="btn btn-primary btn-block">Book my free X audit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#strategy" class="btn btn-primary btn-block" data-to-form>Get my free strategy <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 
   <!-- Screenshot viewer -->
@@ -1116,6 +1596,6 @@
     </div>
   </dialog>
 
-  <script src="assets/site.js?v=2.0" defer></script>
+  <script src="assets/site.js?v=2.1" defer></script>
 </body>
 </html>
