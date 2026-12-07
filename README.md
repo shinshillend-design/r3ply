@@ -37,4 +37,4 @@ Requests go to the "R3PLY strategy requests" Google Sheet through a small Apps S
    `<meta name="r3ply:strategy-endpoint" content="https://script.google.com/macros/s/.../exec">`
 
 Until the URL is set, the form still works but tells visitors to DM their handle to @shynxbt.
-Each new request also emails the Sheet owner. Link prefill for cold DMs: `r3ply.xyz/?handle=theirhandle`.
+Each new request also emails the Sheet owner and, once connected, sends a Telegram message (see the setup steps at the top of the script). Link prefill for cold DMs: `r3ply.xyz/?handle=theirhandle`.
